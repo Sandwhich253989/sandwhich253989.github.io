@@ -26,7 +26,7 @@ const codeTheme = {
 };
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'http://localhost:4321',
+  site: process.env.SITE_URL || 'https://sandwhich253.github.io',
   integrations: [expressiveCode({
     themes: [codeTheme], minSyntaxHighlightingColorContrast: 4.5,
     plugins: [pluginCollapsibleSections(), pluginLineNumbers(), {
