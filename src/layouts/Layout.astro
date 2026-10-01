@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import '../styles/card-interactions.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { siteIdentity } from '../config/site';
+import { ClientRouter, fade } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image, type = 'website' } = Astro.props;
+const fullTitle = title === siteIdentity.name ? title : `${title} | ${siteIdentity.name}`;
+const canonical = process.env.SITE_URL ? new URL(Astro.url.pathname, process.env.SITE_URL).toString() : undefined;
+const socialImage = image && canonical ? new URL(image, canonical).toString() : undefined;
+const pageTransition = fade({ duration: 'var(--duration-page)' });
+---
+
+<!doctype html>
+<html lang="en" transition:name="root" transition:animate={pageTransition}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteIdentity.name} />
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <link rel="alternate" type="application/rss+xml" title="Portfolio RSS" href="/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <script>import '../scripts/card-interactions';</script>
+    <script is:inline>
+      (() => {
+        const key = Symbol.for('portfolio.routerArrival.listener');
+        const runtime = globalThis;
+        if (runtime[key]) return;
+        runtime[key] = true;
+
+        let clearArrivalMarker;
+        document.addEventListener('astro:before-swap', (event) => {
+          event.newDocument.documentElement.dataset.routerArrival = 'true';
+        });
+        document.addEventListener('astro:after-swap', () => {
+          clearTimeout(clearArrivalMarker);
+          clearArrivalMarker = window.setTimeout(() => {
+            document.documentElement.removeAttribute('data-router-arrival');
+          }, 1200);
+        });
+      })();
+    </script>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+</body>
+</html>
+
+<style>
+  .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 10px 14px; border-radius: 8px; color: #15151a; background: #fff; font-weight: 700; text-decoration: none; }
+  .skip-link:focus { top: 12px; }
+</style>
+
+<style is:global>
+  @keyframes content-morph-out {
+    from { opacity: 1; }
+    to { opacity: .72; }
+  }
+
+  @keyframes content-morph-in {
+    from { opacity: .72; }
+    to { opacity: 1; }
+  }
+</style>

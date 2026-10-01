@@ -1,0 +1,74 @@
+.article-prose img[data-image-zoom] { cursor: zoom-in; }
+.article-prose img[data-image-zoom]:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 4px;
+}
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: auto;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.image-lightbox[open] { display: grid; place-items: center; }
+.image-lightbox::backdrop { background: rgb(8 10 16 / 96%); }
+.image-lightbox__figure {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 52px 4vw 24px;
+  pointer-events: none;
+}
+.image-lightbox__image {
+  display: block;
+  max-width: 92vw;
+  max-height: 88dvh;
+  object-fit: contain;
+  pointer-events: auto;
+}
+.image-lightbox__caption {
+  max-width: min(80vw, 75ch);
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #e1e3e9;
+  overflow-wrap: anywhere;
+}
+.image-lightbox__close {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 50%;
+  background: #20242d;
+  color: #fff;
+  cursor: pointer;
+}
+.image-lightbox__close:hover { background: #363d48; }
+.image-lightbox__close:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; }
+
+/* Only our same-document transition uses these rules. Preserve Astro's names. */
+html[data-image-lightbox-transition]::view-transition-group(*) {
+  animation: none;
+  transform-origin: top left;
+}
+html[data-image-lightbox-transition]::view-transition-old(*),
+html[data-image-lightbox-transition]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-image-lightbox-transition]::view-transition-old(*) { opacity: 0; }
+html[data-image-lightbox-transition]::view-transition-new(*) { opacity: 1; }

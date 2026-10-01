@@ -1,0 +1,86 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const tocGroups: { heading: (typeof toc)[number]; children: typeof toc }[] = [];
+for (const heading of toc) {
+  if (heading.depth === 3 && tocGroups.length > 0) tocGroups[tocGroups.length - 1].children.push(heading);
+  else tocGroups.push({ heading, children: [] });
+}
+const firstSlug = toc[0]?.slug;
+---
+
+{toc.length > 0 && <details class="article-toc-mobile">
+  <summary>On this page</summary>
+  <nav aria-label="Table of contents"><ol>{tocGroups.map(({ heading, children }) => <li><a href={`#${heading.slug}`} aria-current={heading.slug === firstSlug ? 'location' : undefined}>{heading.text}</a>{children.length > 0 && <ol>{children.map((child) => <li><a href={`#${child.slug}`} aria-current={child.slug === firstSlug ? 'location' : undefined}>{child.text}</a></li>)}</ol>}</li>)}</ol></nav>
+</details>}
+
+{toc.length > 0 && <aside class="article-toc" aria-label="Table of contents">
+  <div class="toc-inner">
+    <h2>On this page</h2>
+    <nav aria-label="Table of contents">
+      <ol>{tocGroups.map(({ heading, children }) => <li><a href={`#${heading.slug}`} aria-current={heading.slug === firstSlug ? 'location' : undefined}>{heading.text}</a>{children.length > 0 && <ol>{children.map((child) => <li><a href={`#${child.slug}`} aria-current={child.slug === firstSlug ? 'location' : undefined}>{child.text}</a></li>)}</ol>}</li>)}<li class="article-toc-indicator-item" aria-hidden="true"><span class="article-toc-indicator"></span></li></ol>
+    </nav>
+  </div>
+</aside>}
+
+<style>
+  .article-toc { grid-column: 3; position: sticky; top: calc(var(--site-header-height) + 1.5rem); max-height: calc(100dvh - var(--site-header-height) - 3rem); min-height: 0; }
+  .toc-inner { display: flex; flex-direction: column; max-height: inherit; min-height: 0; }
+  .article-toc h2 { color: #f5f5f7; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 1rem 1.35rem; flex: none; }
+  .article-toc nav { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #575765 transparent; scrollbar-width: thin; }
+  .article-toc ol { list-style: none; margin: 0; padding: 0; }
+  .article-toc nav > ol { position: relative; padding-left: 1.35rem; border-left: 1px solid var(--color-border); }
+  .article-toc-indicator-item { height: 0; margin: 0; padding: 0; list-style: none; }
+  .article-toc-indicator { position: absolute; left: -1px; top: 0; width: 2px; height: 1px; border-radius: 0; background: var(--color-purple); opacity: 0; pointer-events: none; transform-origin: top left; transform: translateY(var(--toc-indicator-y, 0px)) scaleY(var(--toc-indicator-scale, 0)); transition: transform var(--duration-base) var(--ease-out-quint); }
+  .article-toc nav[data-active] .article-toc-indicator { opacity: 1; }
+  .article-toc li { margin: 0; font-size: .86rem; line-height: 1.4; }
+  .article-toc ol ol { padding-left: .9rem; }
+  .article-toc a { display: block; padding: .4rem 0; color: #bfc1cc; text-decoration: none; overflow-wrap: anywhere; transition: color var(--duration-fast) ease; }
+  .article-toc a[aria-current='location'] { color: #e4dbff; }
+  .article-toc a:hover, .article-toc a:focus-visible { color: #f5f5f7; text-decoration: underline; }
+  .article-toc-mobile { display: none; }
+
+  @media (max-width: 1319px) {
+    .article-toc { display: none; }
+    .article-toc-mobile { display: block; grid-row: 1; width: 100%; border: 1px solid var(--color-border); border-radius: .65rem; background: var(--color-surface); }
+    .article-toc-mobile summary { cursor: pointer; color: #f5f5f7; padding: .85rem 1rem; font-size: .88rem; font-weight: 700; }
+    .article-toc-mobile summary:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+    .article-toc-mobile nav { border-top: 1px solid var(--color-border); padding: .45rem 1rem .8rem; }
+    .article-toc-mobile ol { list-style: none; margin: 0; padding: 0; }
+    .article-toc-mobile li { margin: .55rem 0; font-size: .9rem; overflow-wrap: anywhere; }
+    .article-toc-mobile ol ol { padding-left: .9rem; }
+    .article-toc-mobile a { color: #bfc1cc; text-decoration: none; }
+    .article-toc-mobile a[aria-current='location'] { color: #e4dbff; }
+    .article-toc-mobile a:hover, .article-toc-mobile a:focus-visible { color: #f5f5f7; text-decoration: underline; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .article-toc-indicator, .article-toc a { transition-duration: 0ms; }
+  }
+
+  :global(.article-prose h1), :global(.article-prose h2), :global(.article-prose h3), :global(.article-prose h4) { scroll-margin-top: calc(var(--site-header-height) + 1.5rem); }
+</style>
+
+<script>
+  import { setupArticleToc } from '../scripts/article-toc';
+
+  let cleanup = () => {};
+  const initialize = () => {
+    cleanup();
+    cleanup = setupArticleToc();
+  };
+
+  initialize();
+  document.addEventListener('astro:page-load', initialize);
+  document.addEventListener('astro:before-swap', () => cleanup());
+</script>

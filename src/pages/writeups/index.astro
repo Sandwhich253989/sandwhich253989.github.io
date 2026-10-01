@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContentIndex from '../../components/discovery/ContentIndex.astro';
+import { getPublishedCards } from '../../lib/content';
+
+const cards = await getPublishedCards('writeups');
+const description = 'Published machine writeups, organized for browsing. Search by title, summary, tag, or machine name.';
+---
+
+<Layout title="Machine writeups" description={description}>
+  <ContentIndex kind="writeups" title="Machine writeups" description={description} cards={cards} />
+</Layout>
