@@ -1,6 +1,6 @@
 # Portfolio and technical writing
 
-An Astro site for technical articles and machine writeups. It currently uses a neutral site name and sample-free empty states because the author's identity, profile, and original writing have not been supplied.
+An Astro site for technical articles and machine writeups.
 
 ## Run locally
 
@@ -65,6 +65,3 @@ import Callout from '../../components/article/Callout.astro';
 
 The archive search indexes titles, descriptions, tags, and writeup machine names. It does not search article body text. Filters work from the published card data without editing a page component.
 
-## Before release
-
-Replace the neutral `siteIdentity` values in `src/config/site.ts` with confirmed author information. Set `SITE_URL` to the production origin when building so canonical links, sharing metadata, and RSS use the public URL. Add genuine articles and assets; the supplied reference images are design references, not publishable portfolio content. Deployment has not been configured or performed.
