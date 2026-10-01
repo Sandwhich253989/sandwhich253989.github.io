@@ -1,0 +1,70 @@
+# Portfolio and technical writing
+
+An Astro site for technical articles and machine writeups. It currently uses a neutral site name and sample-free empty states because the author's identity, profile, and original writing have not been supplied.
+
+## Run locally
+
+Requires Node 22.12 or newer and pnpm.
+
+```sh
+pnpm install
+pnpm exec astro dev --background
+```
+
+Use `pnpm exec astro dev status`, `pnpm exec astro dev logs`, and `pnpm exec astro dev stop` to manage the background server. `pnpm check`, `pnpm test`, and `pnpm build` verify the site. `pnpm run verify:browser` checks desktop and mobile routes while the dev server is running; it needs an installed Chrome browser.
+
+## Publish an article
+
+Add an `.md` or `.mdx` file under `src/content/blog/` or `src/content/writeups/`. Its path becomes the article URL. A file at `src/content/blog/example.mdx` becomes `/blog/example/`. Place any local images beside the article and reference them by relative path. The collection schema validates metadata at build time.
+
+Blog example:
+
+```mdx
+---
+title: "A specific article title"
+description: "A concise summary for cards and metadata."
+pubDate: 2026-09-26
+tags: [Astro, Accessibility]
+featured: true
+cover: ./cover.png
+coverAlt: "Description of the cover image"
+---
+
+## First section
+
+Article content goes here.
+```
+
+Writeup example:
+
+```mdx
+---
+title: "A specific machine writeup"
+description: "A concise summary of the investigation."
+pubDate: 2026-09-26
+machine: "Machine name"
+platform: "Platform name"
+difficulty: "Easy"
+tags: [Linux, Web]
+---
+
+## Approach
+
+Writeup content goes here.
+```
+
+`title`, `description`, and `pubDate` are required for both collections; writeups also require `machine`. `tags`, `featured`, `draft`, `updatedDate`, `cover`, and `coverAlt` are optional, but `coverAlt` becomes required when `cover` is set. Use `draft: true` to exclude an article from generated routes, all listings, featured work, and RSS. Published articles appear automatically in their archive and at their own URL; `featured: true` prioritizes an item on the homepage. When none are featured, the homepage shows the newest published items.
+
+MDX supports headings, tables, fenced code blocks, images, and the local `Callout` component:
+
+```mdx
+import Callout from '../../components/article/Callout.astro';
+
+<Callout variant="note">Explain a useful detail here.</Callout>
+```
+
+The archive search indexes titles, descriptions, tags, and writeup machine names. It does not search article body text. Filters work from the published card data without editing a page component.
+
+## Before release
+
+Replace the neutral `siteIdentity` values in `src/config/site.ts` with confirmed author information. Set `SITE_URL` to the production origin when building so canonical links, sharing metadata, and RSS use the public URL. Add genuine articles and assets; the supplied reference images are design references, not publishable portfolio content. Deployment has not been configured or performed.

@@ -1,0 +1,37 @@
+.article-prose :not(pre) > code {
+  color: #dfcfff;
+  font: .88em/1.5 var(--font-mono);
+  background: var(--color-surface-strong);
+  padding: .12em .35em;
+  border-radius: calc(var(--radius) * .4);
+}
+.article-prose .expressive-code { max-width: 100%; min-width: 0; margin: 1.5rem 0; }
+.article-prose .expressive-code figure { margin: 0; }
+.article-prose .expressive-code figcaption { margin: 0; text-align: start; }
+.article-prose .expressive-code pre { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.article-prose .expressive-code pre code { font-family: var(--font-mono); white-space: pre; overflow-wrap: normal; }
+.article-prose .expressive-code .copy button { transition: opacity var(--duration-fast) var(--ease-out-quint); }
+.article-prose .expressive-code .copy button::after { transition: opacity var(--duration-fast) var(--ease-out-quint); }
+.article-prose .expressive-code .copy button div::after {
+  content: ''; position: absolute; inset: .475rem;
+  background: #5eead4;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transition: opacity var(--duration-fast) var(--ease-out-quint);
+}
+.article-prose .expressive-code .copy:has(.feedback.show) button::after { opacity: 0; }
+.article-prose .expressive-code .copy:has(.feedback.show) button div,
+.article-prose .expressive-code .copy:has(.feedback.show) button div::after { opacity: 1; }
+.article-prose .expressive-code .copy button:is(:hover, :focus-visible),
+.article-prose .expressive-code .frame:focus-within .copy button { opacity: 1; }
+.article-prose .expressive-code :is(button, summary, pre):focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+.article-prose .expressive-code summary:is(:hover, :focus-visible) { color: #fff; --border-color: #a8abbc; }
+/* Native details stays usable without scripts; supported browsers fade its contents. */
+@supports selector(details::details-content) {
+  .article-prose .expressive-code details::details-content { opacity: 0; transition: opacity var(--duration-fast) var(--ease-out-quint), content-visibility var(--duration-fast) allow-discrete; }
+  .article-prose .expressive-code details[open]::details-content { opacity: 1; }
+}
+@media (hover: none) { .article-prose .expressive-code .copy button { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .article-prose .expressive-code *, .article-prose .expressive-code *::after,
+  .article-prose .expressive-code details::details-content { transition: none !important; }
+}

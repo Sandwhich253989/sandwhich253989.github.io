@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContentIndex from '../../components/discovery/ContentIndex.astro';
+import { getPublishedCards } from '../../lib/content';
+
+const cards = await getPublishedCards('blog');
+const description = 'Technical articles, ideas, and practical notes. Browse the published writing or search by title, summary, and tag.';
+---
+
+<Layout title="Technical writing" description={description}>
+  <ContentIndex kind="blog" title="Technical writing" description={description} cards={cards} />
+</Layout>

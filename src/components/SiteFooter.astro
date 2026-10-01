@@ -1,0 +1,26 @@
+---
+import { siteIdentity } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="site-container footer-inner">
+    <div><strong>{siteIdentity.name}</strong><span>Technical writing and machine writeups.</span></div>
+    <nav aria-label="Footer navigation">
+      <a href="/blog/">Blog</a>
+      <a href="/writeups/">Writeups</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid #2b2b30; margin-top: 100px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding-block: 36px; }
+  .footer-inner > div { display: flex; flex-direction: column; gap: 3px; }
+  strong { color: #f5f5f7; font-size: .82rem; }
+  span { color: #aaaab7; font-size: .76rem; }
+  nav { display: flex; gap: 22px; }
+  a { color: #bfc1cc; font-size: .78rem; text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 620px) { .site-footer { margin-top: 72px; } .footer-inner { flex-direction: column; align-items: flex-start; } }
+</style>

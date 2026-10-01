@@ -1,0 +1,70 @@
+---
+import { MobileNav } from './ui/MobileNav';
+import { siteIdentity } from '../config/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/writeups/', label: 'Machine writeups' },
+];
+---
+
+<header class="site-header">
+    <div class="site-container header-inner">
+      <a class="brand" href="/" aria-label={`${siteIdentity.name} home`}>
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>{siteIdentity.name}</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {links.map((link) => {
+          const active = link.href === '/' ? path === '/' : path.startsWith(link.href);
+          return <a href={link.href} data-nav-href={link.href} aria-current={active ? 'page' : undefined}>{link.label}</a>;
+        })}
+      </nav>
+      <a class="header-action button-primary" href="/writeups/">Browse work <span aria-hidden="true">↗</span></a>
+      <div class="mobile-nav"><MobileNav client:load currentPath={path} /></div>
+    </div>
+</header>
+
+<script>
+  const updateActiveNavigation = () => {
+    const path = window.location.pathname;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-nav-href]')) {
+      const href = link.dataset.navHref ?? '/';
+      const active = href === '/' ? path === '/' : path.startsWith(href);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  updateActiveNavigation();
+  document.addEventListener('astro:page-load', updateActiveNavigation);
+</script>
+
+<style>
+  .site-header { height: var(--site-header-height); border-bottom: 1px solid var(--color-border); background: var(--color-bg); position: relative; z-index: 20; }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: .95rem; font-weight: 800; text-decoration: none; letter-spacing: -.03em; white-space: nowrap; }
+  .brand-mark { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 21px; height: 21px; padding: 5px; border-radius: 4px; background: #7954df; }
+  .brand-mark span { height: 2px; border-radius: 2px; background: #fff; }
+  .brand-mark span:last-child { width: 60%; }
+  .desktop-nav { display: flex; gap: clamp(18px, 2.5vw, 34px); margin-left: auto; align-items: center; }
+  .desktop-nav a { color: #b6b5c1; font-size: .8rem; font-weight: 700; text-decoration: none; transition: color .18s ease; }
+  .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { color: #fff; }
+  .desktop-nav a { position: relative; padding-block: 12px; }
+  .desktop-nav a::after { content: ""; position: absolute; bottom: 5px; left: 0; right: 0; height: 2px; border-radius: 2px; background: #8b5cf6; transform: scaleX(0); transform-origin: right; transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+  .desktop-nav a:hover::after, .desktop-nav a:focus-visible::after, .desktop-nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+  .desktop-nav a:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 5px; border-radius: 2px; }
+  .brand-mark span { transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+  .brand:hover .brand-mark span:first-child, .brand:focus-visible .brand-mark span:first-child { transform: translateX(2px); }
+  .brand:hover .brand-mark span:last-child, .brand:focus-visible .brand-mark span:last-child { transform: translateX(-2px); }
+  .header-action { min-height: 36px; padding: 7px 15px; font-size: .76rem; margin-left: 10px; }
+  .header-action span { display: inline-block; transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+  .header-action:hover span, .header-action:focus-visible span { transform: translate(2px, -2px); }
+  .mobile-nav { display: none; margin-left: auto; }
+  @media (max-width: 760px) { .desktop-nav, .header-action { display: none; } .mobile-nav { display: block; } }
+  @media (prefers-reduced-motion: reduce) {
+    .desktop-nav a::after, .brand-mark span, .header-action span { transition-duration: .01ms; }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found" description="This page could not be found. Browse the published writing or machine writeups instead.">
+  <main id="main-content" class="not-found site-container">
+    <p class="status">404</p>
+    <h1>This page isn't here.</h1>
+    <p>The address may have changed, or the page may never have been published. Continue with the work that is available.</p>
+    <div class="actions"><a href="/" class="button-primary">Back to homepage</a><a href="/blog/" class="button-secondary">Browse writing</a></div>
+  </main>
+</Layout>
+
+<style>
+  .not-found { min-height: 60vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 100px; }
+  .status { color: var(--color-teal); font: 600 .8rem/1 var(--font-mono); letter-spacing: .07em; }
+  h1 { margin: 10px 0 0; max-width: 12ch; font-size: clamp(3rem, 7vw, 5.7rem); line-height: 1.08; letter-spacing: -.04em; }
+  .not-found > p:not(.status) { max-width: 52ch; color: var(--color-muted); font-size: 1.05rem; line-height: 1.7; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+</style>
