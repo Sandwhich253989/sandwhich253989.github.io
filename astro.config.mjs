@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readFileSync } from 'node:fs';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
@@ -30,6 +31,9 @@ export default defineConfig({
   integrations: [expressiveCode({
     themes: [codeTheme], minSyntaxHighlightingColorContrast: 4.5,
     plugins: [pluginCollapsibleSections(), pluginLineNumbers(), {
+      name: 'portfolio-terminal-dots',
+      baseStyles: readFileSync(new URL('./src/styles/terminal-dots.css', import.meta.url), 'utf8'),
+    }, {
       name: 'portfolio-frame-titles',
       hooks: { preprocessMetadata: ({ codeBlock }) => {
         if (!codeBlock.metaOptions.getString('title')) codeBlock.props.title = codeBlock.language || 'Code';
