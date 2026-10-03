@@ -3,7 +3,7 @@ import '../styles/global.css';
 import '../styles/card-interactions.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { siteIdentity } from '../config/site';
+import { siteIdentity, ui } from '../config/site';
 import { ClientRouter, fade } from 'astro:transitions';
 
 interface Props {
@@ -21,7 +21,7 @@ const pageTransition = fade({ duration: 'var(--duration-page)' });
 ---
 
 <!doctype html>
-<html lang="en" transition:name="root" transition:animate={pageTransition}>
+<html lang="en" data-scrollbar={ui.scrollbar.enabled ? ui.scrollbar.variant : undefined} transition:name="root" transition:animate={pageTransition}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

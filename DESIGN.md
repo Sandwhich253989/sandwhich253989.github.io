@@ -198,3 +198,6 @@ Content and format cards use gently rounded 12px corners. Search fields and arti
 - `src/styles/code-theme-vivid.json` maps syntax roles to purple, teal, blue, amber, lavender, cyan, teal-blue and muted lavender; rose is reserved for escapes, regex and errors.
 - The vivid theme changes token colors only; backgrounds, frames, dots, copy controls, selections and line markers retain the base theme styling.
 - Revert in `src/config/site.ts`: `ui.postAccent.headings: false` and `ui.postAccent.codeTokens: 'base'`; restart/rebuild after changing the code theme.
+- Disable scrollbars with `ui.scrollbar.enabled: false` in `src/config/site.ts`.
+- Swap `ui.scrollbar.variant` between `'aurora'` and `'minimal'`; both use native browser scrolling.
+- Add a variant in a new attribute-scoped CSS file, import it from `src/styles/scrollbars/index.css`, and extend the config variant type.
