@@ -49,7 +49,7 @@ const morphTransition = { forwards: morphPair, backwards: morphPair };
         <span aria-hidden="true">·</span>
         <span>{card.readingMinutes} min read</span>
       </div>
-      <h3 transition:name={morph ? `${transitionBase}-title` : undefined} transition:animate={morph ? morphTransition : undefined}>{card.title}</h3>
+      <h3>{card.title}</h3>
       <p>{card.description}</p>
       <div class="content-card__footer">
         <span>{destination}</span>

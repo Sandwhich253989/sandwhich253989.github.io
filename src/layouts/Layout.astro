@@ -52,6 +52,9 @@ const pageTransition = fade({ duration: 'var(--duration-page)' });
         let clearArrivalMarker;
         document.addEventListener('astro:before-swap', (event) => {
           event.newDocument.documentElement.dataset.routerArrival = 'true';
+          if (!document.querySelector('.article-shell')) {
+            event.newDocument.querySelector('.article-header h1')?.style.setProperty('view-transition-name', 'none');
+          }
         });
         document.addEventListener('astro:after-swap', () => {
           clearTimeout(clearArrivalMarker);
