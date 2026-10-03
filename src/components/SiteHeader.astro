@@ -22,7 +22,7 @@ const links = [
           return <a href={link.href} data-nav-href={link.href} aria-current={active ? 'page' : undefined}>{link.label}</a>;
         })}
       </nav>
-      <a class="header-action button-primary" href="/writeups/">Browse work <span aria-hidden="true">↗</span></a>
+      <a class="header-action button-primary" href="https://github.com/Sandwhich253989" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
       <div class="mobile-nav"><MobileNav client:load currentPath={path} /></div>
     </div>
 </header>

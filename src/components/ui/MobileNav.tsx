@@ -32,6 +32,11 @@ export function MobileNav({ currentPath }: { currentPath: string }) {
               </SheetClose>
             );
           })}
+          <SheetClose asChild>
+            <a href="https://github.com/Sandwhich253989" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" className="button-primary mt-5 self-start px-4 py-2 text-sm">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </SheetClose>
         </nav>
       </SheetContent>
     </Sheet>
