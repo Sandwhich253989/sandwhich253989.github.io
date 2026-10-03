@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 import expressiveCode from 'astro-expressive-code';
 import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
+import { ui } from './src/config/site.ts';
+
+const vividTheme = JSON.parse(readFileSync(new URL('./src/styles/code-theme-vivid.json', import.meta.url), 'utf8'));
 
 const codeTheme = {
   name: 'portfolio', type: 'dark',
@@ -29,7 +32,7 @@ const codeTheme = {
 export default defineConfig({
   site: "https://sandwhich253989.github.io",
   integrations: [expressiveCode({
-    themes: [codeTheme], minSyntaxHighlightingColorContrast: 4.5,
+    themes: [ui.postAccent.codeTokens === 'vivid' ? vividTheme : codeTheme], minSyntaxHighlightingColorContrast: 4.5,
     plugins: [pluginCollapsibleSections(), pluginLineNumbers(), {
       name: 'portfolio-terminal-dots',
       baseStyles: readFileSync(new URL('./src/styles/terminal-dots.css', import.meta.url), 'utf8'),

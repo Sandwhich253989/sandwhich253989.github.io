@@ -8,6 +8,8 @@ import ReadingProgress from '../components/ReadingProgress.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import Layout from './Layout.astro';
 import '../styles/code-blocks.css';
+import '../styles/post-accent.css';
+import { ui } from '../config/site';
 
 interface Props {
   entry: CollectionEntry<'blog'> | CollectionEntry<'writeups'>;
@@ -31,7 +33,7 @@ const morphTransition = { forwards: morphPair, backwards: morphPair };
 
 <Layout title={data.title} description={data.description} image={data.cover?.src} type="article">
   <ReadingProgress />
-  <main id="main-content" class="article-shell">
+  <main id="main-content" class="article-shell" data-post-headings={ui.postAccent.headings ? 'on' : undefined}>
     <div class="article-return"><BackLink collection={entry.collection} /></div>
     <header class="article-header">
       <div class="article-category">{label}</div>
