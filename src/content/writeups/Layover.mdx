@@ -4,6 +4,8 @@ description: Writeup for the HTB machine Layover
 pubDate: 2026-09-30
 machine: Layover
 tags: [HTB,Machine]
+cover: "./images/Layover/thumbnail.png"
+coverAlt: "Description of the image"
 ---
 
 **OS:** Linux
@@ -175,7 +177,7 @@ contractor@airside-ws01:~/Desktop$ ip a
 
 Locking `wlan3` to channel 6 mattered. that's the channel the `"HTB International WiFi"` AP that `wlan2` was associated to was actually broadcasting on, and without pinning it the monitor-mode capture was mostly broadcast noise and malformed packets rather than anything relevant.
 
-!(Test)(C:\\Users\\HP\\Documents\\CPTS_notes\\Pasted image 20260927210621.png)
+![Description](<./images/Layover/wireshark_screenshot.png>)
 
 ### Foothold
 
