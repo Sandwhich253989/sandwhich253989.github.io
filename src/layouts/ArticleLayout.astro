@@ -37,7 +37,7 @@ const morphTransition = { forwards: morphPair, backwards: morphPair };
     <div class="article-return"><BackLink collection={entry.collection} /></div>
     <header class="article-header">
       <div class="article-category">{label}</div>
-      <h1 transition:name={`${transitionBase}-title`} transition:animate={morphTransition}>{data.title}</h1>
+      <h1>{data.title}</h1>
       <p class="article-description">{data.description}</p>
       <div class="article-meta">
         <span>Published <time datetime={data.pubDate.toISOString()}>{dateFormat.format(data.pubDate)}</time></span>
@@ -91,7 +91,8 @@ const morphTransition = { forwards: morphPair, backwards: morphPair };
   .article-prose h3 { font-size: 1.35rem; margin: 2.2rem 0 .75rem; }
   .article-prose h4 { font-size: 1.1rem; margin: 1.8rem 0 .65rem; }
   .article-prose p, .article-prose ul, .article-prose ol, .article-prose blockquote { margin: 0 0 1.3rem; }
-  .article-prose ul, .article-prose ol { padding-left: 1.55rem; }
+  .article-prose ul { list-style-type: disc; padding-left: 1.55rem; }
+  .article-prose ol { list-style-type: decimal; padding-left: 1.55rem; }
   .article-prose li { padding-left: .2rem; margin-bottom: .35rem; }
   .article-prose li::marker { color: #8b5cf6; }
   .article-prose a { color: #b8a4ff; text-decoration: underline; text-underline-offset: .17em; }

@@ -2,6 +2,16 @@
 
 An Astro site for technical articles and machine writeups.
 
+## Documentation
+
+- [Product context](PRODUCT.md): purpose, implemented capabilities, and current content state.
+- [Design system](DESIGN.md): current palette, typography, responsive layouts, and component patterns.
+- [Component reference](docs/components.md): APIs, route composition, browser behavior, and active versus installed components.
+- [Implementation reference](docs/implementation-contract.md): content pipeline, configuration, URL behavior, and verification entry points.
+- [Code block authoring](docs/code-blocks.md): fenced code metadata and current rendering behavior.
+
+The design guide and [Impeccable preview data](.impeccable/design.json) describe the implementation as of 2026-10-26. Source styles and component behavior are the evidence for future refreshes.
+
 ## Run locally
 
 Requires Node 22.12 or newer and pnpm.

@@ -1,0 +1,105 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Sandwhich253989 home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e9]: Sandwhich253989
+      - navigation "Main navigation" [ref=e10]:
+        - link "Home" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - link "Blog" [ref=e12] [cursor=pointer]:
+          - /url: /blog/
+        - link "Machine writeups" [ref=e13] [cursor=pointer]:
+          - /url: /writeups/
+      - link "GitHub (opens in a new tab)" [ref=e14] [cursor=pointer]:
+        - /url: https://github.com/Sandwhich253989
+        - text: GitHub
+        - generic [aria-hidden] [ref=e15]: ↗
+  - main [ref=e17]:
+    - region [ref=e18]:
+      - heading "Exploring security." [level=1] [ref=e19]:
+        - generic [ref=e20]: Exploring
+        - generic [ref=e21]: security.
+      - paragraph [ref=e22]: I’m Sandwhich253989. I’m interested in security and share what I learn through technical articles and machine writeups—for readers curious about the methods behind the results.
+      - generic [ref=e23]:
+        - link "Explore writeups" [ref=e24] [cursor=pointer]:
+          - /url: /writeups/
+        - link "Read the blog" [ref=e27] [cursor=pointer]:
+          - /url: /blog/
+    - region [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - heading "Selected work" [level=2] [ref=e31]
+          - paragraph [ref=e32]: Recent published work, chosen for a closer look.
+        - link "Browse archives" [ref=e33] [cursor=pointer]:
+          - /url: "#explore-heading"
+          - text: Browse archives ↗
+      - generic [ref=e34]:
+        - link [ref=e35] [cursor=pointer]:
+          - /url: /writeups/dutybound/
+          - article [ref=e36]:
+            - generic [ref=e37]:
+              - img "Hack The Box completion screen confirming DutyBound was solved." [ref=e39]
+              - generic [ref=e40]: DutyBound
+            - generic [ref=e41]:
+              - generic [ref=e42]:
+                - time [ref=e43]: Oct 26, 2026
+                - generic [aria-hidden] [ref=e44]: ·
+                - generic [ref=e45]: 6 min read
+              - heading "DutyBound HTB writeup" [level=3] [ref=e46]
+              - paragraph [ref=e47]: Writeup for the HTB machine Layover
+              - generic [ref=e48]: Read writeup
+        - link [ref=e52] [cursor=pointer]:
+          - /url: /writeups/layover/
+          - article [ref=e53]:
+            - generic [ref=e54]:
+              - img "Hack The Box completion screen confirming Layover was solved." [ref=e56]
+              - generic [ref=e57]: Layover
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - time [ref=e60]: Sep 30, 2026
+                - generic [aria-hidden] [ref=e61]: ·
+                - generic [ref=e62]: 5 min read
+              - heading "Layover HTB writeup" [level=3] [ref=e63]
+              - paragraph [ref=e64]: Writeup for the HTB machine Layover
+              - generic [ref=e65]: Read writeup
+    - region [ref=e69]:
+      - generic [ref=e71]:
+        - heading "Explore the archive" [level=2] [ref=e72]
+        - paragraph [ref=e73]: Choose a format and follow the work from question to conclusion.
+      - generic [ref=e74]:
+        - link [ref=e75] [cursor=pointer]:
+          - /url: /blog/
+          - generic [ref=e80]:
+            - heading "Technical writing" [level=3] [ref=e81]
+            - paragraph [ref=e82]: Articles and practical notes organized for thoughtful reading.
+          - generic [ref=e83]:
+            - text: Browse blog
+            - generic [aria-hidden] [ref=e84]: ↗
+        - link [ref=e85] [cursor=pointer]:
+          - /url: /writeups/
+          - generic [ref=e90]:
+            - heading "Machine writeups" [level=3] [ref=e91]
+            - paragraph [ref=e92]: Step-by-step records of technical investigations and findings.
+          - generic [ref=e93]:
+            - text: Browse writeups
+            - generic [aria-hidden] [ref=e94]: ↗
+  - contentinfo [ref=e95]:
+    - generic [ref=e96]:
+      - generic [ref=e97]:
+        - strong [ref=e98]: Sandwhich253989
+        - generic [ref=e99]: Technical writing and machine writeups.
+      - navigation "Footer navigation" [ref=e100]:
+        - link "Blog" [ref=e101] [cursor=pointer]:
+          - /url: /blog/
+        - link "Writeups" [ref=e102] [cursor=pointer]:
+          - /url: /writeups/
+        - link "RSS" [ref=e103] [cursor=pointer]:
+          - /url: /rss.xml
+  - generic [ref=e106]:
+    - button [ref=e107]
+    - button [ref=e113]
+    - button [ref=e117]
+    - button [ref=e122]

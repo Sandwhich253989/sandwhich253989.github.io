@@ -1,0 +1,131 @@
+- generic [ref=f6e1]:
+  - link "Skip to content" [ref=f6e2]:
+    - /url: "#main-content"
+  - banner [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - link "Sandwhich253989 home" [ref=f6e5]:
+        - /url: /
+        - generic [ref=f6e9]: Sandwhich253989
+      - navigation "Main navigation" [ref=f6e10]:
+        - link "Home" [ref=f6e11]:
+          - /url: /
+        - link "Blog" [ref=f6e12]:
+          - /url: /blog/
+        - link "Machine writeups" [ref=f6e13]:
+          - /url: /writeups/
+      - link "GitHub (opens in a new tab)" [ref=f6e14]:
+        - /url: https://github.com/Sandwhich253989
+        - text: GitHub
+        - generic [aria-hidden] [ref=f6e15]: ↗
+  - main [ref=f6e17]:
+    - region [ref=f6e18]:
+      - heading "Exploring security." [level=1] [ref=f6e19]:
+        - generic [ref=f6e20]: Exploring
+        - generic [ref=f6e21]: security.
+      - paragraph [ref=f6e22]: I’m Sandwhich253989. I’m interested in security and share what I learn through technical articles and machine writeups—for readers curious about the methods behind the results.
+      - generic [ref=f6e23]:
+        - link "Explore writeups" [ref=f6e24]:
+          - /url: /writeups/
+        - link "Read the blog" [ref=f6e27]:
+          - /url: /blog/
+    - region [ref=f6e28]:
+      - generic [ref=f6e29]:
+        - generic [ref=f6e30]:
+          - heading "Selected work" [level=2] [ref=f6e31]
+          - paragraph [ref=f6e32]: Recent published work, chosen for a closer look.
+        - link "Browse archives" [ref=f6e33]:
+          - /url: "#explore-heading"
+          - text: Browse archives ↗
+      - generic [ref=f6e34]:
+        - link [ref=f6e35]:
+          - /url: /writeups/dutybound/
+          - article [ref=f6e36]:
+            - generic [ref=f6e37]:
+              - img "Hack The Box completion screen confirming DutyBound was solved." [ref=f6e39]
+              - generic [ref=f6e40]: DutyBound
+            - generic [ref=f6e41]:
+              - generic [ref=f6e42]:
+                - time [ref=f6e43]: Oct 26, 2026
+                - generic [aria-hidden] [ref=f6e44]: ·
+                - generic [ref=f6e45]: 6 min read
+              - heading "DutyBound HTB writeup" [level=3] [ref=f6e46]
+              - paragraph [ref=f6e47]: Writeup for the HTB machine Layover
+              - generic [ref=f6e48]: Read writeup
+        - link [ref=f6e52]:
+          - /url: /writeups/layover/
+          - article [ref=f6e53]:
+            - generic [ref=f6e54]:
+              - img "Hack The Box completion screen confirming Layover was solved." [ref=f6e56]
+              - generic [ref=f6e57]: Layover
+            - generic [ref=f6e58]:
+              - generic [ref=f6e59]:
+                - time [ref=f6e60]: Sep 30, 2026
+                - generic [aria-hidden] [ref=f6e61]: ·
+                - generic [ref=f6e62]: 5 min read
+              - heading "Layover HTB writeup" [level=3] [ref=f6e63]
+              - paragraph [ref=f6e64]: Writeup for the HTB machine Layover
+              - generic [ref=f6e65]: Read writeup
+    - region [ref=f6e69]:
+      - generic [ref=f6e71]:
+        - heading "Explore the archive" [level=2] [ref=f6e72]
+        - paragraph [ref=f6e73]: Choose a format and follow the work from question to conclusion.
+      - generic [ref=f6e74]:
+        - link [ref=f6e75]:
+          - /url: /blog/
+          - generic [ref=f6e80]:
+            - heading "Technical writing" [level=3] [ref=f6e81]
+            - paragraph [ref=f6e82]: Articles and practical notes organized for thoughtful reading.
+          - generic [ref=f6e83]:
+            - text: Browse blog
+            - generic [aria-hidden] [ref=f6e84]: ↗
+        - link [ref=f6e85]:
+          - /url: /writeups/
+          - generic [ref=f6e90]:
+            - heading "Machine writeups" [level=3] [ref=f6e91]
+            - paragraph [ref=f6e92]: Step-by-step records of technical investigations and findings.
+          - generic [ref=f6e93]:
+            - text: Browse writeups
+            - generic [aria-hidden] [ref=f6e94]: ↗
+  - contentinfo [ref=f6e95]:
+    - generic [ref=f6e96]:
+      - generic [ref=f6e97]:
+        - strong [ref=f6e98]: Sandwhich253989
+        - generic [ref=f6e99]: Technical writing and machine writeups.
+      - navigation "Footer navigation" [ref=f6e100]:
+        - link "Blog" [ref=f6e101]:
+          - /url: /blog/
+        - link "Writeups" [ref=f6e102]:
+          - /url: /writeups/
+        - link "RSS" [ref=f6e103]:
+          - /url: /rss.xml
+  - generic [ref=f6e104]:
+    - img "Impeccable live mode" [ref=f6e105]
+    - generic [ref=f6e110]:
+      - button "Pick element" [ref=f6e111]:
+        - generic [ref=f6e114]: Pick
+      - button "Insert new element" [ref=f6e115]:
+        - generic: Insert
+      - button "Detect anti-patterns" [ref=f6e117]:
+        - generic: Detect
+      - button "Toggle DESIGN.md panel" [ref=f6e121]:
+        - generic: DESIGN.md
+      - generic "Steer the page" [ref=f6e127]:
+        - textbox "Steer the page" [active] [ref=f6e128]:
+          - /placeholder: Steer…
+        - button "Voice input" [ref=f6e129]
+        - button "Send steer message" [disabled] [ref=f6e133]
+      - button "Exit live mode" [ref=f6e137]
+  - generic:
+    - generic:
+      - complementary:
+        - generic:
+          - generic: DESIGN.md
+          - generic:
+            - button "Visual"
+            - button "Raw"
+          - button "Close panel": ✕
+  - generic [ref=f6e143]:
+    - button [ref=f6e144]
+    - button [ref=f6e150]
+    - button [ref=f6e154]
+    - button [ref=f6e159]

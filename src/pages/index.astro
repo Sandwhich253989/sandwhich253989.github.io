@@ -17,8 +17,9 @@ const useMorph = (href: string) => {
 <Layout title={siteIdentity.name} description={siteIdentity.description}>
     <GravityStarsBackground client:load className="background-stars" starsCount={100} glowAnimation="spring" starsInteraction={true} />
     <main id="main-content">
-      <section class="hero site-container" aria-labelledby="hero-title">        <h1 id="hero-title"><span class="hero-line" style="--i: 0">Hi, </span><br /><span class="hero-line text-gradient" style="--i: 1">Welcome</span></h1>
-        <p class="hero-enter" style="--i: 2">Explore my technical writing and machine writeups, with space for the methods and details that make the work useful.</p>
+      <section class="hero hero--with-work site-container" aria-labelledby="hero-title">
+        <h1 id="hero-title"><span class="hero-line" style="--i: 0">Exploring </span><span class="hero-line text-gradient" style="--i: 1">security.</span></h1>
+        <p class="hero-enter" style="--i: 2">I’m Sandwhich253989. I’m interested in security and share what I learn through technical articles and machine writeups—for readers curious about the methods behind the results.</p>
         <div class="hero-actions hero-enter" style="--i: 3">
           <a class="button-primary" href="/writeups/">Explore writeups <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
           <a class="button-secondary" href="/blog/">Read the blog</a>
@@ -59,9 +60,9 @@ const useMorph = (href: string) => {
   .page-wrapper { position: relative; min-height: 100vh; }
   .background-stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   main { position: relative; z-index: 1; }
-  .hero { text-align: center; padding-top: clamp(96px, 11vw, 150px); padding-bottom: clamp(200px, 13vw, 180px); }
-.hero--with-work { padding-top: clamp(40px, 4vw, 56px); padding-bottom: clamp(36px, 3.5vw, 48px); }
-  h1 { margin: 0; font-size: clamp(3rem, 7.1vw, 5.75rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+  .hero { text-align: center; padding-top: clamp(96px, 11vw, 150px); padding-bottom: clamp(120px, 13vw, 180px); }
+  .hero--with-work { padding-block: clamp(56px, 6vw, 88px); }
+  h1 { display: flex; justify-content: center; flex-wrap: wrap; column-gap: .2em; margin: 0; font-size: clamp(3rem, 7.1vw, 5.75rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
   .hero--with-work h1 { font-size: clamp(3rem, 4vw, 4.5rem); }
   .hero-line { display: inline-block; animation: hero-enter var(--duration-slow) var(--ease-out-quint) calc(var(--i) * 80ms) both; }
   .hero-enter { animation: hero-enter var(--duration-slow) var(--ease-out-quint) calc(var(--i) * 80ms) both; }
@@ -71,7 +72,7 @@ const useMorph = (href: string) => {
   :global(html[data-router-arrival]) .hero-line.text-gradient { animation-delay: calc(var(--i) * 80ms + var(--duration-page)), calc(800ms + var(--duration-page)); }
   @keyframes hero-enter { from { opacity: 0; transform: translateY(var(--motion-shift-md)); } to { opacity: 1; transform: translateY(0); } }
   @keyframes hero-gradient-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-  .hero p { max-width: 640px; margin: 28px auto 0; color: var(--color-muted); font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.7; }
+  .hero p { max-width: 640px; margin: 28px auto 0; color: var(--color-muted); font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.7; overflow-wrap: anywhere; }
   .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 33px; }
   .hero-actions svg { flex: none; }
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
@@ -92,6 +93,6 @@ const useMorph = (href: string) => {
   .format-card p { margin: 8px 0 0; max-width: 45ch; color: var(--color-muted); font-size: .87rem; line-height: 1.65; }
   .format-link { display: flex; justify-content: space-between; width: 100%; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--color-border); color: #c1a9ff; font-size: .8rem; font-weight: 700; }
   @media (max-width: 800px) { .selected-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 650px) { .hero { padding-top: 90px; padding-bottom: 100px; } h1 { font-size: clamp(2.8rem, 11vw, 4.2rem); } .hero p { margin-top: 22px; } .hero-actions { margin-top: 28px; } .selected { margin-bottom: 75px; } .selected-grid, .explore-grid { grid-template-columns: 1fr; } .section-heading { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 650px) { .hero { padding-block: 56px; } .hero--with-work h1 { font-size: clamp(2.5rem, 10vw, 3rem); } .hero p { margin-top: 22px; } .hero-actions { margin-top: 28px; } .selected { margin-bottom: 75px; } .selected-grid, .explore-grid { grid-template-columns: 1fr; } .section-heading { align-items: flex-start; flex-direction: column; } }
   @media (prefers-reduced-motion: reduce) { .hero-line, .hero-enter, .hero-line.text-gradient { animation: none; opacity: 1; transform: none; } .hero-line.text-gradient { background-position: 0% 50%; } .format-card { transition: none; } }
 </style>

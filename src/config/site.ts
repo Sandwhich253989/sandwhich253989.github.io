@@ -1,6 +1,6 @@
 export const siteIdentity = {
-  name: 'Portfolio',
-  description: 'Technical writing and machine writeups, organized for careful reading.',
+  name: 'Sandwhich253989',
+  description: 'Security articles and machine writeups by Sandwhich253989, sharing methods and lessons learned.',
 } as const;
 
 interface UiConfig {

@@ -10,22 +10,26 @@ const links = [
 ];
 ---
 
-<header class="site-header">
+
+  <header class="site-header">
     <div class="site-container header-inner">
-      <a class="brand" href="/" aria-label={`${siteIdentity.name} home`}>
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
-        <span>{siteIdentity.name}</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        {links.map((link) => {
-          const active = link.href === '/' ? path === '/' : path.startsWith(link.href);
-          return <a href={link.href} data-nav-href={link.href} aria-current={active ? 'page' : undefined}>{link.label}</a>;
-        })}
-      </nav>
+      <div class="header-left">
+        <a class="brand" href="/" aria-label={`${siteIdentity.name} home`}>
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <span>{siteIdentity.name}</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {links.map((link) => {
+            const active = link.href === '/' ? path === '/' : path.startsWith(link.href);
+            return <a href={link.href} data-nav-href={link.href} aria-current={active ? 'page' : undefined}>{link.label}</a>;
+          })}
+        </nav>
+      </div>
       <a class="header-action button-primary" href="https://github.com/Sandwhich253989" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
       <div class="mobile-nav"><MobileNav client:load currentPath={path} /></div>
     </div>
-</header>
+  </header>
+
 
 <script>
   const updateActiveNavigation = () => {
@@ -44,12 +48,13 @@ const links = [
 
 <style>
   .site-header { height: var(--site-header-height); border-bottom: 1px solid var(--color-border); background: var(--color-bg); position: relative; z-index: 20; }
-  .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
+  .header-inner { width: 100%; max-width: 1600px; height: 100%; padding-inline: 40px; display: flex; align-items: center; gap: 33.6px; }
+  .header-left { display: flex; align-items: center; gap: 33.6px; min-width: 0; }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: .95rem; font-weight: 800; text-decoration: none; letter-spacing: -.03em; white-space: nowrap; }
   .brand-mark { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 21px; height: 21px; padding: 5px; border-radius: 4px; background: #7954df; }
   .brand-mark span { height: 2px; border-radius: 2px; background: #fff; }
   .brand-mark span:last-child { width: 60%; }
-  .desktop-nav { display: flex; gap: clamp(18px, 2.5vw, 34px); margin-left: auto; align-items: center; }
+  .desktop-nav { display: flex; gap: 33.6px; margin-left: 0; align-items: center; white-space: nowrap; }
   .desktop-nav a { color: #b6b5c1; font-size: .8rem; font-weight: 700; text-decoration: none; transition: color .18s ease; }
   .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { color: #fff; }
   .desktop-nav a { position: relative; padding-block: 12px; }
@@ -59,11 +64,20 @@ const links = [
   .brand-mark span { transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
   .brand:hover .brand-mark span:first-child, .brand:focus-visible .brand-mark span:first-child { transform: translateX(2px); }
   .brand:hover .brand-mark span:last-child, .brand:focus-visible .brand-mark span:last-child { transform: translateX(-2px); }
-  .header-action { min-height: 36px; padding: 7px 15px; font-size: .76rem; margin-left: 10px; }
+  .header-action { min-height: 36px; padding: 7px 15px; font-size: .76rem; margin-left: auto; }
   .header-action span { display: inline-block; transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
   .header-action:hover span, .header-action:focus-visible span { transform: translate(2px, -2px); }
   .mobile-nav { display: none; margin-left: auto; }
-  @media (max-width: 760px) { .desktop-nav, .header-action { display: none; } .mobile-nav { display: block; } }
+  @media (max-width: 960px) and (min-width: 761px) {
+    .header-inner { padding-inline: 24px; }
+    .header-left { gap: 28px; }
+    .desktop-nav { gap: 25.2px; }
+  }
+  @media (max-width: 760px) {
+    .header-inner { width: calc(100% - 32px); padding-inline: 0; }
+    .desktop-nav, .header-action { display: none; }
+    .mobile-nav { display: block; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .desktop-nav a::after, .brand-mark span, .header-action span { transition-duration: .01ms; }
   }

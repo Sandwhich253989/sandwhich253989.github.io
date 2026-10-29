@@ -16,11 +16,6 @@ const neighbors = [
   { entry: prev, direction: 'previous', label: `Previous ${noun}` },
   { entry: next, direction: 'next', label: `Next ${noun}` },
 ];
-const morphPair = {
-  old: { name: 'content-morph-out', duration: 'var(--duration-slow)', easing: 'var(--ease-out-quint)', fillMode: 'both' },
-  new: { name: 'content-morph-in', duration: 'var(--duration-slow)', easing: 'var(--ease-out-quint)', fillMode: 'both' },
-};
-const morphTransition = { forwards: morphPair, backwards: morphPair };
 ---
 
 {(prev || next) && (
@@ -37,10 +32,7 @@ const morphTransition = { forwards: morphPair, backwards: morphPair };
           </svg>
           <span>{label}</span>
         </span>
-        <h2
-          transition:name={`${collection}-${entry.id.replace(/[^a-zA-Z0-9_-]/g, '-')}-title`}
-          transition:animate={morphTransition}
-        >{entry.data.title}</h2>
+        <h2>{entry.data.title}</h2>
       </a>
     ))}
   </nav>

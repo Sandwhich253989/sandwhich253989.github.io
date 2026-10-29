@@ -26,8 +26,9 @@ function isVisible(element: HTMLElement): boolean {
 }
 
 function jumpToHeading(heading: HTMLElement): void {
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
   try {
-    heading.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
+    heading.scrollIntoView({ behavior, block: 'start', inline: 'nearest' });
   } catch {
     heading.scrollIntoView({ block: 'start', inline: 'nearest' });
   }
@@ -69,6 +70,7 @@ export function setupArticleToc(): () => void {
   const desktopNav = desktopToc?.querySelector<HTMLElement>('nav');
   const desktopList = desktopNav?.querySelector<HTMLOListElement>('ol');
   const header = document.querySelector<HTMLElement>('.site-header');
+  const addedTabIndexes = new Set<HTMLElement>();
   let activeId = '';
   let frame = 0;
   let disposed = false;
@@ -181,18 +183,24 @@ export function setupArticleToc(): () => void {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>('.article-toc a[href^="#"], .article-toc-mobile a[href^="#"]');
-    if (!link) return;
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const entry = entries.find((candidate) => candidate.links.includes(link));
     if (!entry) return;
 
     event.preventDefault();
     setActive(entry);
+    if (!entry.heading.hasAttribute('tabindex')) {
+      entry.heading.setAttribute('tabindex', '-1');
+      addedTabIndexes.add(entry.heading);
+    }
     jumpToHeading(entry.heading);
+    entry.heading.focus({ preventScroll: true });
     if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
     schedule();
   };
 
-  document.addEventListener('click', handleClick);
+  // Capture explicit TOC activation before ClientRouter's document click handler.
+  document.addEventListener('click', handleClick, true);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', handleResize);
   window.addEventListener('hashchange', schedule);
@@ -204,7 +212,10 @@ export function setupArticleToc(): () => void {
   return () => {
     disposed = true;
     stopObservers();
-    document.removeEventListener('click', handleClick);
+    document.removeEventListener('click', handleClick, true);
+    for (const heading of addedTabIndexes) {
+      if (heading.getAttribute('tabindex') === '-1') heading.removeAttribute('tabindex');
+    }
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', handleResize);
     window.removeEventListener('hashchange', schedule);

@@ -35,7 +35,7 @@ const pageTransition = fade({ duration: 'var(--duration-page)' });
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
     {socialImage && <meta property="og:image" content={socialImage} />}
-    <link rel="alternate" type="application/rss+xml" title="Portfolio RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteIdentity.name} RSS`} href="/rss.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
     <ClientRouter />
@@ -52,9 +52,6 @@ const pageTransition = fade({ duration: 'var(--duration-page)' });
         let clearArrivalMarker;
         document.addEventListener('astro:before-swap', (event) => {
           event.newDocument.documentElement.dataset.routerArrival = 'true';
-          if (!document.querySelector('.article-shell')) {
-            event.newDocument.querySelector('.article-header h1')?.style.setProperty('view-transition-name', 'none');
-          }
         });
         document.addEventListener('astro:after-swap', () => {
           clearTimeout(clearArrivalMarker);
@@ -68,6 +65,9 @@ const pageTransition = fade({ duration: 'var(--duration-page)' });
     <SiteHeader />
     <slot />
     <SiteFooter />
+<!-- impeccable-live-start -->
+<script is:inline src="http://localhost:8400/live.js?token=4a351aa3-8c37-4723-a8e5-0bf90fbe5598"></script>
+<!-- impeccable-live-end -->
 </body>
 </html>
 

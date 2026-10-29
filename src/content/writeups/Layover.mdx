@@ -5,7 +5,8 @@ pubDate: 2026-09-30
 machine: Layover
 tags: [HTB,Machine]
 cover: "./images/Layover/thumbnail.png"
-coverAlt: "Description of the image"
+coverAlt: "Hack The Box completion screen confirming Layover was solved."
+featured: true
 ---
 
 **OS:** Linux
@@ -177,7 +178,9 @@ contractor@airside-ws01:~/Desktop$ ip a
 
 Locking `wlan3` to channel 6 mattered. that's the channel the `"HTB International WiFi"` AP that `wlan2` was associated to was actually broadcasting on, and without pinning it the monitor-mode capture was mostly broadcast noise and malformed packets rather than anything relevant.
 
-![Description](<./images/Layover/wireshark_screenshot.png>)
+![Wireshark capture showing an HTTP POST to /miles/login.php on portal.international.htb, with username and password fields visible in the request body.](<./images/Layover/wireshark_screenshot.png>)
+
+The captured HTTP login request exposes the username and password in its unencrypted request body.
 
 ### Foothold
 
