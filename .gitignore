@@ -35,6 +35,8 @@ graphify-out/
 
 docs/
 
+.agents/
+.claude/
 AGENTS.md
 CLAUDE.md
 DESIGN.md
