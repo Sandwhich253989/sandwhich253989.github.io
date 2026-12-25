@@ -37,6 +37,8 @@ docs/
 
 .agents/
 .claude/
+.playwright-mcp/
+skills-lock.json
 AGENTS.md
 CLAUDE.md
 DESIGN.md
