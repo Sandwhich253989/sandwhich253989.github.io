@@ -1,0 +1,216 @@
+{
+  "name": "portfolio",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#17173c",
+    "editor.foreground": "#e7e7ee",
+    "terminal.background": "#17173c",
+    "terminal.foreground": "#e7e7ee",
+    "editorLineNumber.foreground": "#a8abbc"
+  },
+  "tokenColors": [
+    {
+      "name": "Identifiers and unclassified source",
+      "scope": [
+        "source.shell",
+        "text.shell-session",
+        "source.powershell",
+        "source.python",
+        "source.js",
+        "source.ts",
+        "source.json",
+        "source.yaml",
+        "source.sql",
+        "source.http",
+        "variable",
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#dfcfff"
+      }
+    },
+    {
+      "name": "Keywords, storage and tags",
+      "scope": [
+        "keyword",
+        "storage",
+        "entity.name.tag"
+      ],
+      "settings": {
+        "foreground": "#c4b5fd"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": [
+        "string"
+      ],
+      "settings": {
+        "foreground": "#5eead4"
+      }
+    },
+    {
+      "name": "Functions, methods and commands",
+      "scope": [
+        "entity.name.function",
+        "entity.name.command",
+        "support.function"
+      ],
+      "settings": {
+        "foreground": "#a5b4fc"
+      }
+    },
+    {
+      "name": "Numbers, booleans and constants",
+      "scope": [
+        "constant",
+        "support.constant"
+      ],
+      "settings": {
+        "foreground": "#febc2e"
+      }
+    },
+    {
+      "name": "Classes, types and namespaces",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.namespace",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#83d8ee"
+      }
+    },
+    {
+      "name": "Properties and keys",
+      "scope": [
+        "variable.other.property",
+        "support.type.property-name",
+        "meta.object-literal.key",
+        "entity.name.tag.yaml",
+        "entity.name.tag.http"
+      ],
+      "settings": {
+        "foreground": "#76cfcc"
+      }
+    },
+    {
+      "name": "Operators and punctuation",
+      "scope": [
+        "keyword.operator",
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#a8abbc"
+      }
+    },
+    {
+      "name": "String delimiters",
+      "scope": [
+        "punctuation.definition.string"
+      ],
+      "settings": {
+        "foreground": "#5eead4"
+      }
+    },
+    {
+      "name": "Key delimiters",
+      "scope": [
+        "punctuation.support.type.property-name"
+      ],
+      "settings": {
+        "foreground": "#76cfcc"
+      }
+    },
+    {
+      "name": "Shell arguments and paths",
+      "scope": [
+        "string.unquoted.argument"
+      ],
+      "settings": {
+        "foreground": "#dfcfff"
+      }
+    },
+    {
+      "name": "Flags and attributes",
+      "scope": [
+        "constant.other.option",
+        "variable.parameter.option",
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#febc2e"
+      }
+    },
+    {
+      "name": "Console prompts",
+      "scope": [
+        "punctuation.separator.prompt.shell-session"
+      ],
+      "settings": {
+        "foreground": "#c4b5fd"
+      }
+    },
+    {
+      "name": "Console command tails",
+      "scope": [
+        "text.shell-session source.shell"
+      ],
+      "settings": {
+        "foreground": "#a5b4fc"
+      }
+    },
+    {
+      "name": "Console quoted arguments",
+      "scope": [
+        "text.shell-session string.quoted",
+        "text.shell-session punctuation.definition.string"
+      ],
+      "settings": {
+        "foreground": "#5eead4"
+      }
+    },
+    {
+      "name": "HTTP paths",
+      "scope": [
+        "const.language.http"
+      ],
+      "settings": {
+        "foreground": "#dfcfff"
+      }
+    },
+    {
+      "name": "Comments",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#a8abbc"
+      }
+    },
+    {
+      "name": "Escapes, regex and errors",
+      "scope": [
+        "constant.character.escape",
+        "string.regexp",
+        "invalid",
+        "markup.deleted"
+      ],
+      "settings": {
+        "foreground": "#fda4af"
+      }
+    },
+    {
+      "name": "Inserted text",
+      "scope": [
+        "markup.inserted"
+      ],
+      "settings": {
+        "foreground": "#5eead4"
+      }
+    }
+  ]
+}

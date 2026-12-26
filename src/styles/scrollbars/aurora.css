@@ -1,0 +1,53 @@
+/* Opt in at the root; removing data-scrollbar leaves native styles untouched. */
+@supports selector(::-webkit-scrollbar) {
+  html[data-scrollbar="aurora"],
+  html[data-scrollbar="aurora"] * {
+    /* Non-auto standard properties take precedence over WebKit pseudos in Chrome. */
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+  }
+
+  html[data-scrollbar="aurora"]::-webkit-scrollbar,
+  html[data-scrollbar="aurora"] *::-webkit-scrollbar {
+    width: 10px !important;
+    height: 8px !important;
+  }
+
+  html[data-scrollbar="aurora"]::-webkit-scrollbar-track,
+  html[data-scrollbar="aurora"] *::-webkit-scrollbar-track {
+    background: transparent !important;
+    border-left: 1px solid rgb(191 193 204 / 12%) !important;
+  }
+
+  html[data-scrollbar="aurora"]::-webkit-scrollbar-thumb,
+  html[data-scrollbar="aurora"] *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #9c71ff 0%, #5367e9 53%, #27aaa9 100%) !important;
+    background-clip: padding-box !important;
+    border: 2px solid transparent !important;
+    border-radius: 999px !important;
+  }
+
+  html[data-scrollbar="aurora"]::-webkit-scrollbar-thumb:hover,
+  html[data-scrollbar="aurora"] *::-webkit-scrollbar-thumb:hover {
+    background-image: linear-gradient(180deg, #b293ff 0%, #7989f0 53%, #4ac4be 100%) !important;
+  }
+
+  html[data-scrollbar="aurora"]::-webkit-scrollbar-thumb:active,
+  html[data-scrollbar="aurora"] *::-webkit-scrollbar-thumb:active {
+    background-image: linear-gradient(180deg, #c8b1ff 0%, #9faaf5 53%, #78ded5 100%) !important;
+  }
+
+  html[data-scrollbar="aurora"]::-webkit-scrollbar-corner,
+  html[data-scrollbar="aurora"] *::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+}
+
+/* Firefox uses a solid high-contrast thumb because gradients are unsupported. */
+@supports not selector(::-webkit-scrollbar) {
+  html[data-scrollbar="aurora"],
+  html[data-scrollbar="aurora"] * {
+    scrollbar-width: thin !important;
+    scrollbar-color: #9c71ff transparent !important;
+  }
+}

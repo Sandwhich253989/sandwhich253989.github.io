@@ -11,6 +11,12 @@ export interface ArticleCardData {
   tags: string[];
   readingMinutes: number;
   label: string;
+  displayTitle: string;
+  displayHeadline?: string;
+  deck?: string;
+  artworkUrl: string;
+  transitionName: string;
+  os?: string;
   featured: boolean;
   cover?: ImageMetadata;
   coverAlt?: string;

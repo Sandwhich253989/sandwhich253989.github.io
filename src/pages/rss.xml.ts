@@ -1,4 +1,5 @@
 import rss from '@astrojs/rss';
+import { siteIdentity } from '../config/site';
 import type { APIRoute } from 'astro';
 import { articleHref, getPublishedEntries } from '../lib/content';
 
@@ -8,8 +9,8 @@ export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(import.meta.env.SITE_URL || 'http://localhost:4321');
 
   return rss({
-    title: 'Articles and machine writeups',
-    description: 'Technical articles and machine writeups.',
+    title: siteIdentity.name,
+    description: siteIdentity.description,
     site: base,
     items: entries.map((entry) => ({
       title: entry.data.title,

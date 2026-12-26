@@ -1,0 +1,177 @@
+---
+const certificates = [
+  {
+    name: 'CPTS',
+    issuer: 'Hack The Box',
+    title: 'Certified Penetration Testing Specialist',
+    artwork: 'cpts',
+    credential: 'https://www.credly.com/badges/97db5a28-1b8b-44d6-8bf9-5c81aee5d77a/public_url',
+  },
+  {
+    name: 'Security+',
+    issuer: 'CompTIA',
+    title: 'Security+',
+    artwork: 'security-plus',
+    credential: 'https://www.credly.com/badges/6840592e-0dd6-469d-87ab-dc004d65ba08/public_url',
+  },
+] as const;
+---
+
+<div class="plates">
+  {certificates.map((certificate, index) => (
+    <div class="holder">
+      <button class="plate" aria-haspopup="dialog" aria-label={`View ${certificate.name} certificate`}
+        commandfor={`certificate-${index}`} command="show-modal">
+        <span>{certificate.issuer}</span>
+        <strong>{certificate.name}</strong>
+        <img class="seal" src={`/certificates/${certificate.artwork}-seal.webp`} alt="" />
+        <span class="expand" aria-hidden="true">+</span>
+      </button>
+      <dialog id={`certificate-${index}`} aria-label={certificate.name} closedby="any">
+        <form method="dialog"><button aria-label="Close certificate">×</button></form>
+        <img class="document" loading="lazy" src={`/certificates/${certificate.artwork}.webp`}
+          alt={`${certificate.title} certificate issued to Avanesh Sathishkumar`} />
+        <footer>
+          <div>
+            <small>{certificate.issuer}</small>
+            <h3>{certificate.title}</h3>
+          </div>
+          <a href={certificate.credential} target="_blank" rel="noopener noreferrer">
+            Verify on Credly <span aria-hidden="true">↗</span>
+          </a>
+        </footer>
+      </dialog>
+    </div>
+  ))}
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const holder of document.querySelectorAll<HTMLElement>('.plates .holder')) {
+      const plate = holder.querySelector('button')!;
+      const dialog = holder.querySelector('dialog')!;
+      // Keep the native dialog usable in browsers predating invoker commands and light dismissal.
+      if (!('commandForElement' in HTMLButtonElement.prototype)) plate.onclick = () => dialog.showModal();
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.onclick = (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right ||
+              event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        };
+      }
+      dialog.onclose = () => plate.focus({ preventScroll: true });
+      plate.onpointermove = (event) => {
+        if (reduced.matches || event.pointerType !== 'mouse') return;
+        const rect = holder.getBoundingClientRect();
+        plate.style.setProperty('--x', `${(.5 - (event.clientY - rect.y) / rect.height) * 12}deg`);
+        plate.style.setProperty('--y', `${((event.clientX - rect.x) / rect.width - .5) * 16}deg`);
+      };
+      plate.onpointerleave = () => {
+        plate.style.removeProperty('--x');
+        plate.style.removeProperty('--y');
+      };
+    }
+  });
+</script>
+
+<style>
+  .plates { line-height: 1.48; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .holder { perspective: 1100px; --start: #8fa5ff; --middle: #e8e7ff; --end: #af88ef; }
+  .holder + .holder { --start: #fe937e; --middle: #ffdeca; --end: #f58db3; }
+  .plate {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    padding: 7%;
+    width: 100%;
+    aspect-ratio: 2.17;
+    overflow: hidden;
+    border-radius: 23px;
+    color: #171426;
+    background: linear-gradient(115deg, var(--start), var(--middle) 51%, var(--end));
+    transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg));
+    transition: transform .24s cubic-bezier(.12, .68, .35, 1);
+  }
+  .plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, #ffffff69, transparent 65%);
+    transform: translateX(-100%);
+    transition: transform .75s;
+  }
+  .plate strong { font: 540 min(5vw, 80px)/1 var(--display); letter-spacing: -.065em; }
+  .plate span { font-size: clamp(17px, 1.5vw, 26px); letter-spacing: -.035em; font-weight: 550; }
+  .plate .expand { position: absolute; right: 6%; top: 6%; font-size: 30px; font-weight: 300; }
+  .seal {
+    position: absolute;
+    width: 52%;
+    bottom: -28%;
+    right: -9%;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition: transform .65s;
+  }
+  .holder:first-child .seal {
+    width: 68%;
+    bottom: -46%;
+    right: -16%;
+    filter: invert(1) grayscale(1) contrast(1.25);
+    mask-image: radial-gradient(closest-side, black 66%, transparent);
+  }
+  .holder + .holder .seal { transform: rotate(-12deg); opacity: .8; }
+  .plate:is(:hover, :focus-visible)::after { transform: translateX(100%); }
+  .plate:is(:hover, :focus-visible) .seal { transform: scale(1.06); }
+  :global(html:has(.plates dialog[open])) { overflow: hidden; }
+  dialog {
+    margin: auto;
+    padding: 48px 16px 20px;
+    width: min(932px, 94vw, calc(120dvh - 175px));
+    min-width: min(94vw, 440px);
+    max-height: 94dvh;
+    border: 0;
+    border-radius: 18px;
+    background: #161733;
+    color: white;
+    overscroll-behavior: contain;
+  }
+  dialog[open] { animation: enter .28s ease-out; }
+  @keyframes enter { from { transform: scale(.86); opacity: 0; } }
+  dialog::backdrop { background: #040424bb; backdrop-filter: blur(9px); }
+  .document { display: block; width: 100%; border-radius: inherit; }
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 4px 0;
+  }
+  footer div { flex: 1 1 300px; }
+  dialog small, dialog a { font-size: 16px; color: var(--middle); }
+  dialog h3 { font: 530 clamp(22px, 2.3vw, 30px)/1.1 var(--display); letter-spacing: -.04em; }
+  dialog a { padding: 10px 0; text-decoration: underline; text-underline-offset: 5px; font-weight: 620; }
+  dialog button { outline-offset: -6px; border-radius: 50%; position: absolute; top: 0; right: 5px; width: 48px; font-size: 32px; line-height: 1.48; }
+  @media (max-width: 980px) {
+    .plate .expand { font-size: 22px; line-height: 1; }
+  }
+  @media (max-width: 760px) {
+    .plates { grid-template-columns: 1fr; gap: 18px; }
+    .plate { border-radius: 16px; }
+    .plate strong { font-size: 11vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open] { animation: none; }
+    .plate, .plate:is(:hover, :focus-visible) .seal { transform: none; transition: none; }
+    .holder + .holder .seal { transform: none; transition: none; }
+    .plate::after { display: none; }
+  }
+  @media (forced-colors: active) {
+    .plate, dialog { border: 1px solid currentColor; }
+    .seal { display: none; }
+  }
+</style>

@@ -1,70 +1,199 @@
 ---
-import { MobileNav } from './ui/MobileNav';
 import { siteIdentity } from '../config/site';
 
 const path = Astro.url.pathname;
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/writeups/', label: 'Machine writeups' },
+const archive = /^\/(blog|writeups)\/?$/.test(path);
+const article = /^\/(blog|writeups)\/.+/.test(path);
+const collections = [
+  { href: '/writeups/', name: 'Writeups', description: 'Hack The Box labs' },
+  { href: '/blog/', name: 'Blog', description: 'Notes and essays' },
 ];
 ---
 
-<header class="site-header">
-    <div class="site-container header-inner">
-      <a class="brand" href="/" aria-label={`${siteIdentity.name} home`}>
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
-        <span>{siteIdentity.name}</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        {links.map((link) => {
-          const active = link.href === '/' ? path === '/' : path.startsWith(link.href);
-          return <a href={link.href} data-nav-href={link.href} aria-current={active ? 'page' : undefined}>{link.label}</a>;
-        })}
-      </nav>
-      <a class="header-action button-primary" href="/writeups/">Browse work <span aria-hidden="true">↗</span></a>
-      <div class="mobile-nav"><MobileNav client:load currentPath={path} /></div>
+<header class:list={['site-header', { archive, article, portfolio: path === '/' }]}>
+  <a class="home" href="/">{siteIdentity.name}</a>
+  <nav aria-label="Main navigation">
+    <a href="/#about">About</a>
+    <a href="/#certificates">Certificates</a>
+    <a href="/#work">Work</a>
+    <button id="library" aria-expanded="false" aria-controls="shelf" aria-current={archive || article ? 'true' : undefined}>
+      Writing
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <a class="fallback" href="/writeups/">Writing</a>
+    <div id="shelf" inert>
+      {collections.map(({ href, name, description }) => (
+        <a href={href} aria-current={path === href ? 'page' : undefined}>
+          <span>{name}<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><path d="M3 15 15 3M4 3h11v11"/></svg></span>
+          <small>{description}</small>
+        </a>
+      ))}
     </div>
+  </nav>
+  <a class="gh" href="https://github.com/Sandwhich253989" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+    GitHub
+    <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><path d="M3 15 15 3M4 3h11v11"/></svg>
+  </a>
 </header>
 
 <script>
-  const updateActiveNavigation = () => {
-    const path = window.location.pathname;
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-nav-href]')) {
-      const href = link.dataset.navHref ?? '/';
-      const active = href === '/' ? path === '/' : path.startsWith(href);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-  };
-
-  updateActiveNavigation();
-  document.addEventListener('astro:page-load', updateActiveNavigation);
+  import '../scripts/navigation';
 </script>
 
 <style>
-  .site-header { height: var(--site-header-height); border-bottom: 1px solid var(--color-border); background: var(--color-bg); position: relative; z-index: 20; }
-  .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: .95rem; font-weight: 800; text-decoration: none; letter-spacing: -.03em; white-space: nowrap; }
-  .brand-mark { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 21px; height: 21px; padding: 5px; border-radius: 4px; background: #7954df; }
-  .brand-mark span { height: 2px; border-radius: 2px; background: #fff; }
-  .brand-mark span:last-child { width: 60%; }
-  .desktop-nav { display: flex; gap: clamp(18px, 2.5vw, 34px); margin-left: auto; align-items: center; }
-  .desktop-nav a { color: #b6b5c1; font-size: .8rem; font-weight: 700; text-decoration: none; transition: color .18s ease; }
-  .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { color: #fff; }
-  .desktop-nav a { position: relative; padding-block: 12px; }
-  .desktop-nav a::after { content: ""; position: absolute; bottom: 5px; left: 0; right: 0; height: 2px; border-radius: 2px; background: #8b5cf6; transform: scaleX(0); transform-origin: right; transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
-  .desktop-nav a:hover::after, .desktop-nav a:focus-visible::after, .desktop-nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
-  .desktop-nav a:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 5px; border-radius: 2px; }
-  .brand-mark span { transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
-  .brand:hover .brand-mark span:first-child, .brand:focus-visible .brand-mark span:first-child { transform: translateX(2px); }
-  .brand:hover .brand-mark span:last-child, .brand:focus-visible .brand-mark span:last-child { transform: translateX(-2px); }
-  .header-action { min-height: 36px; padding: 7px 15px; font-size: .76rem; margin-left: 10px; }
-  .header-action span { display: inline-block; transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
-  .header-action:hover span, .header-action:focus-visible span { transform: translate(2px, -2px); }
-  .mobile-nav { display: none; margin-left: auto; }
-  @media (max-width: 760px) { .desktop-nav, .header-action { display: none; } .mobile-nav { display: block; } }
-  @media (prefers-reduced-motion: reduce) {
-    .desktop-nav a::after, .brand-mark span, .header-action span { transition-duration: .01ms; }
+  header {
+    position: relative;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 5%;
+    font-weight: 520;
+    transition: transform .34s cubic-bezier(.25,.72,.2,1);
+  }
+  .portfolio, .article { position: fixed; inset: 0 0 auto; }
+  .portfolio { padding: clamp(22px,4vh,50px) clamp(22px,5vw,110px); font-size: clamp(16px,1.18vw,23px); }
+  .archive { margin-inline: auto; width: min(88%,1260px); padding: 30px 0; font-weight: 400; }
+  .article { padding: 32px clamp(20px,6vw,130px); }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #090927ed;
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transition: opacity .28s;
+  }
+  .traveling::before { opacity: 1; }
+  .article.traveling { transform: translateY(-21px); padding-bottom: 11px; }
+  header.away, .article.away { transform: translateY(-110%); pointer-events: none; }
+  :global(html):has(.article.traveling:not(.away)) { --reader-offset: 74px; }
+  .home { width: fit-content; font-size: clamp(17px,1.36vw,23px); letter-spacing: -.045em; font-weight: 640; }
+  .archive .home { font-size: 19px; font-weight: 620; }
+  .article .home { font-weight: 560; }
+  .gh, nav { display: flex; align-items: center; }
+  .gh { justify-self: end; gap: 6px; min-height: 42px; }
+  .gh svg { transition: transform .23s; }
+  .gh:hover svg { transform: translate(2px,-2px); }
+
+  nav { position: relative; isolation: isolate; padding: 5px; gap: 2px; border-radius: 26px; }
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--extra,0px));
+    z-index: -2;
+    border: 1px solid #ffffff40;
+    border-radius: inherit;
+    background: linear-gradient(155deg,#ffffff12,transparent 35%,#bbabff0b), var(--glass);
+    backdrop-filter: blur(19px) saturate(145%);
+    box-shadow: inset 0 1px 1px #ffffff1c, inset 0 -1px 2px #a7b1ff18, 0 8px 28px #0504221a;
+    transition: bottom .36s var(--ease), background-color .27s, box-shadow .32s;
+  }
+  nav.is-open::before { background-color: var(--glass-open); box-shadow: inset 0 1px 1px #ffffff15, 0 18px 42px #04022155; }
+  nav::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: 5px auto 5px 0;
+    width: var(--active-width,0);
+    max-width: 100%;
+    transform: translateX(var(--active-x,0));
+    background: var(--action);
+    border-radius: 24px;
+    box-shadow: 0 1px 5px #06062233;
+  }
+  nav.ready::after { transition: transform .39s var(--ease), width .39s var(--ease); }
+  nav > a, #library {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 clamp(16px,1.5vw,30px);
+    min-height: 42px;
+    white-space: nowrap;
+    border-radius: 24px;
+    font: 520 16px/1.3 var(--body);
+    transition: background-color .2s, color .22s;
+  }
+  nav > a:hover, #library:hover, #library[aria-expanded=true] { background: #ffffff20; }
+  nav > [aria-current] { color: var(--action-text); }
+  nav:not(.ready) > [aria-current] { background: var(--action); }
+  nav .fallback { display: none; }
+  @media (scripting: none) {
+    nav .fallback { display: flex; }
+    #library { display: none; }
+  }
+  #library svg { transition: transform .32s var(--ease); }
+  #library[aria-expanded=true] svg { transform: rotate(180deg); }
+  #shelf {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px 10px 10px;
+    visibility: hidden;
+    transition: visibility 0s .24s;
+  }
+  .is-open #shelf { visibility: visible; transition-delay: 0s; }
+  #shelf a {
+    display: grid;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 17px;
+    opacity: 0;
+    transform: translateY(-9px);
+    background: linear-gradient(125deg,#39335e,#4b3555);
+    transition: opacity .13s, transform .2s var(--ease), filter .23s;
+  }
+  #shelf a + a { background: linear-gradient(125deg,#293969,#28405c); }
+  .is-open #shelf a { opacity: 1; transform: none; transition-delay: 75ms,75ms,0s; }
+  .is-open #shelf a + a { transition-delay: 115ms,115ms,0s; }
+  #shelf a:is(:hover,:focus-visible) { filter: brightness(1.24); }
+  #shelf span { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 21px; letter-spacing: -.04em; line-height: 1.3; font-weight: 530; }
+  #shelf svg { transition: transform .3s var(--ease); }
+  #shelf a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+  #shelf small { color: #e0def4; font-size: 14px; font-weight: 420; }
+  #shelf [aria-current] { box-shadow: inset 0 0 0 1px #ffffff85; }
+
+  @media (max-width: 1020px) {
+    header { grid-template-columns: 1fr auto auto; gap: 12px; }
+    .article { padding-inline: 4%; }
+    nav > a, #library { padding-inline: 12px; font-size: 15px; }
+  }
+  @media (min-width: 761px) and (max-width: 850px) {
+    .archive { width: 92%; gap: 10px; }
+    .archive .home { font-size: 17px; }
+    nav > a, #library { padding-inline: 10px; }
+  }
+  @media (max-width: 760px) {
+    header { grid-template-columns: 1fr auto; gap: 6px; font-size: 15px; }
+    .portfolio { padding-block: 20px; gap: 12px; }
+    .archive { padding-block: 18px; gap: 14px; font-size: 16px; }
+    .archive .home { font-size: 17px; }
+    .archive .gh { min-height: 0; }
+    .article { padding: 16px max(20px,6vw) 18px; gap: 10px; }
+    .article.traveling:not(.away) { transform: translateY(-56px); padding-bottom: 10px; }
+    .article.traveling:has(.home:focus-visible,.gh:focus-visible) { transform: none; }
+    :global(html):has(.article.traveling:not(.away)) { --reader-offset: 71px; }
+    :global(html):has(.article.traveling :is(.home,.gh):focus-visible) { --reader-offset: 127px; }
+    nav { grid-column: 1/-1; grid-row: 2; width: min(100%,430px); justify-self: center; }
+    nav > a, #library { padding-inline: 4px; font-size: clamp(13px,3.5vw,15px); min-height: 39px; flex: 1 0 auto; gap: 3px; }
+    #shelf a { padding: 14px 10px; }
+    #shelf span { font-size: 18px; }
+    #shelf small { font-size: 12px; }
+  }
+  @media (max-width: 370px) {
+    nav > a, #library { font-size: 12.5px; padding-inline: 2px; }
+    #library svg { width: 12px; }
+    #shelf a { padding-inline: 8px; }
+    #shelf span { font-size: 16px; }
+  }
+  @media (forced-colors: active) {
+    nav > [aria-current] { outline: 2px solid Highlight; }
+    nav::before { background: Canvas; }
   }
 </style>

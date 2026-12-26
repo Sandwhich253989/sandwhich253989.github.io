@@ -9,7 +9,7 @@ function fullImageSource(image: HTMLImageElement): string {
 }
 
 export function setupImageLightbox(): () => void {
-  const article = document.querySelector<HTMLElement>('.article-prose');
+  const article = document.querySelector<HTMLElement>('.article-shell');
   const dialog = document.querySelector<HTMLDialogElement>('.image-lightbox');
   const enlarged = dialog?.querySelector<HTMLImageElement>('.image-lightbox__image');
   const caption = dialog?.querySelector<HTMLElement>('.image-lightbox__caption');

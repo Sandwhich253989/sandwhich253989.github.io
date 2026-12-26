@@ -9,6 +9,9 @@ const articleSchema = ({ image }: SchemaContext) =>
     .object({
       title: nonblank,
       description: nonblank,
+      displayHeadline: nonblank.optional(),
+      deck: nonblank.optional(),
+      artwork: z.enum(['hero', 'unclaimed', 'takeoff', 'dutybound']).optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       tags: z.array(nonblank).default([]),
@@ -31,6 +34,7 @@ const writeups = defineCollection({
   loader: glob({ base: './src/content/writeups', pattern: '**/*.{md,mdx}' }),
   schema: (context) =>
     articleSchema(context).safeExtend({
+      os: z.enum(['Windows', 'Linux']).optional(),
       machine: nonblank,
       platform: nonblank.optional(),
       difficulty: nonblank.optional(),

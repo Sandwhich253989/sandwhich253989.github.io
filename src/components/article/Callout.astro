@@ -15,17 +15,17 @@ const defaultTitle = { note: 'Note', tip: 'Tip', warning: 'Warning' }[variant];
 
 <style>
   .article-callout {
-    border: 1px solid #4a3d73;
-    border-left: 1px solid #8b5cf6;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--reader-link);
     border-radius: 0.65rem;
-    background: #26232f;
+    background: var(--reader-panel);
     padding: 1rem 1.15rem;
     margin: 1.75rem 0;
   }
-  .article-callout--tip { border-color: #28554e; border-left-color: #2dd4bf; background: #202d2b; }
-  .article-callout--warning { border-color: #765c32; border-left-color: #e7ae57; background: #302a22; }
-  strong { display: block; color: #f5f5f7; font-size: 0.9rem; margin-bottom: 0.35rem; }
-  .article-callout__body { color: #d5d5df; }
+  .article-callout--tip { border-left-color: #82e7cd; }
+  .article-callout--warning { border-left-color: var(--current); }
+  strong { display: block; color: var(--text); font-size: 0.95em; margin-bottom: 0.35rem; }
+  .article-callout__body { color: var(--prose); }
   .article-callout__body :global(> :first-child) { margin-top: 0; }
   .article-callout__body :global(> :last-child) { margin-bottom: 0; }
 </style>
