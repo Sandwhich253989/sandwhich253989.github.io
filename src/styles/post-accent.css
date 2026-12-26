@@ -1,0 +1,29 @@
+/* Article-only color accents; type metrics remain in ArticleLayout. */
+[data-post-headings='on'] .article-header h1,
+[data-post-headings='on'] .article-prose :is(h1, h2, h3, h4) {
+  --post-heading-1: linear-gradient(105deg, var(--post-heading-2) 0%, var(--post-heading-3) 53%, var(--post-heading-4) 100%);
+  --post-heading-2: color-mix(in srgb, var(--color-purple) 75%, white);
+  --post-heading-3: color-mix(in srgb, #5367e9 65%, white);
+  --post-heading-4: var(--color-teal);
+}
+
+[data-post-headings='on'] .article-header h1,
+[data-post-headings='on'] .article-prose h1 {
+  color: var(--post-heading-2);
+  background-image: var(--post-heading-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-post-headings='on'] .article-prose h2 { color: var(--post-heading-2); }
+[data-post-headings='on'] .article-prose h3 { color: var(--post-heading-3); }
+[data-post-headings='on'] .article-prose h4 { color: var(--post-heading-4); }
+
+@media (forced-colors: active) {
+  [data-post-headings='on'] .article-header h1,
+  [data-post-headings='on'] .article-prose h1 {
+    background-image: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+}

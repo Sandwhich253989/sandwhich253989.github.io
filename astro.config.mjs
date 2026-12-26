@@ -1,17 +1,21 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readFileSync } from 'node:fs';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import expressiveCode from 'astro-expressive-code';
 import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
+import { ui } from './src/config/site.ts';
+
+const vividTheme = JSON.parse(readFileSync(new URL('./src/styles/code-theme-vivid.json', import.meta.url), 'utf8'));
 
 const codeTheme = {
   name: 'portfolio', type: 'dark',
   colors: {
-    'editor.background': '#1a1b1f', 'editor.foreground': '#e7e7ee',
-    'terminal.background': '#1a1b1f', 'terminal.foreground': '#e7e7ee',
+    'editor.background': '#17173c', 'editor.foreground': '#e7e7ee',
+    'terminal.background': '#17173c', 'terminal.foreground': '#e7e7ee',
     'editorLineNumber.foreground': '#a8abbc',
   },
   tokenColors: [
@@ -28,8 +32,11 @@ const codeTheme = {
 export default defineConfig({
   site: "https://sandwhich253989.github.io",
   integrations: [expressiveCode({
-    themes: [codeTheme], minSyntaxHighlightingColorContrast: 4.5,
+    themes: [ui.postAccent.codeTokens === 'vivid' ? vividTheme : codeTheme], minSyntaxHighlightingColorContrast: 4.5,
     plugins: [pluginCollapsibleSections(), pluginLineNumbers(), {
+      name: 'portfolio-terminal-dots',
+      baseStyles: readFileSync(new URL('./src/styles/terminal-dots.css', import.meta.url), 'utf8'),
+    }, {
       name: 'portfolio-frame-titles',
       hooks: { preprocessMetadata: ({ codeBlock }) => {
         if (!codeBlock.metaOptions.getString('title')) codeBlock.props.title = codeBlock.language || 'Code';
@@ -41,14 +48,14 @@ export default defineConfig({
     defaultProps: { showLineNumbers: false, collapseStyle: 'collapsible-auto', wrap: true },
     frames: { extractFileNameFromCode: false, removeCommentsWhenCopyingTerminalFrames: false },
     styleOverrides: {
-      borderRadius: 'var(--radius)', borderColor: 'var(--color-border)',
-      codeFontFamily: 'var(--font-mono)', codeFontSize: '0.875rem', codeLineHeight: '1.65',
+      borderRadius: '14px', borderColor: 'var(--color-border)',
+      codeFontFamily: 'var(--font-mono)', codeLineHeight: '1.85',
       frames: {
-        shadowColor: 'transparent', editorBackground: '#1a1b1f', terminalBackground: '#1a1b1f',
-        editorTabBarBackground: '#29292f', editorActiveTabBackground: '#1a1b1f',
-        editorActiveTabForeground: '#e7e7ee', terminalTitlebarBackground: '#29292f',
+        shadowColor: 'transparent', editorBackground: '#17173c', terminalBackground: '#17173c',
+        editorTabBarBackground: '#202046', editorActiveTabBackground: '#17173c',
+        editorActiveTabForeground: '#e7e7ee', terminalTitlebarBackground: '#202046',
         terminalTitlebarForeground: '#e7e7ee', inlineButtonForeground: '#e7e7ee',
-        inlineButtonBorder: '#a8abbc', tooltipSuccessBackground: '#29292f', tooltipSuccessForeground: '#5eead4',
+        inlineButtonBorder: '#a8abbc', tooltipSuccessBackground: '#202046', tooltipSuccessForeground: '#5eead4',
       },
       textMarkers: { markBackground: '#5367e92e', insBackground: '#2dd4bf24', delBackground: '#fb718524' },
     },

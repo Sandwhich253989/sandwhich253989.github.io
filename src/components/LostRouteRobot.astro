@@ -1,0 +1,189 @@
+<lost-route-robot class="robot-scene">
+  <!-- Separate vector joints let the reference character act without moving the page. -->
+  <svg class="robot-art" viewBox="0 0 760 360" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lost-route-digits" x1="80" y1="70" x2="706" y2="305" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#a178ff" /><stop offset=".52" stop-color="#8b5cf6" /><stop offset=".83" stop-color="#6265ef" /><stop offset="1" stop-color="#40b8bc" />
+      </linearGradient>
+      <linearGradient id="lost-route-shell" x1="328" y1="138" x2="424" y2="254" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#51515e" /><stop offset=".5" stop-color="#303039" /><stop offset="1" stop-color="#202127" />
+      </linearGradient>
+      <linearGradient id="lost-route-glass" x1="330" y1="157" x2="424" y2="233" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#181c22" /><stop offset="1" stop-color="#0c0e12" />
+      </linearGradient>
+      <linearGradient id="lost-route-glove" x1="315" y1="240" x2="350" y2="292" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#45454f" /><stop offset="1" stop-color="#272830" />
+      </linearGradient>
+    </defs>
+
+    <path d="M72 313H688" stroke="#222228" stroke-width="1.5" stroke-linecap="round" />
+    <g fill="url(#lost-route-digits)" font-family="var(--font-sans)" font-weight="850" font-size="326" letter-spacing="-15">
+      <text x="32" y="307">4</text><text x="515" y="307">4</text>
+    </g>
+    <ellipse cx="377" cy="177" rx="96" ry="119" stroke="url(#lost-route-digits)" stroke-width="55" />
+
+    <g class="robot-body">
+      <rect x="340" y="228" width="76" height="69" rx="26" fill="#292a33" stroke="#646071" stroke-width="1.5" />
+      <path d="M357 241H397" stroke="#44434f" stroke-width="5" stroke-linecap="round" />
+      <rect x="363" y="253" width="29" height="18" rx="6" fill="#181b22" />
+      <path d="M372 262H383" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
+      <path d="M349 291L341 308M402 291L409 308" stroke="#393943" stroke-width="17" stroke-linecap="round" />
+    </g>
+
+    <g class="robot-right-arm">
+      <path d="M414 235Q452 252 477 198" stroke="#17181e" stroke-width="23" stroke-linecap="round" />
+      <path d="M414 233Q452 246 477 196" stroke="#41414d" stroke-width="17" stroke-linecap="round" />
+      <g class="robot-sign">
+        <path d="M478 151V204" stroke="#777080" stroke-width="7" stroke-linecap="round" />
+        <g transform="rotate(10 478 115)">
+          <rect x="441" y="76" width="76" height="78" rx="12" fill="#0c0d11" stroke="#9e7ad5" stroke-width="1.8" />
+          <path d="M448 88V138" stroke="#28232f" stroke-width="2" stroke-linecap="round" />
+          <text x="479" y="130" text-anchor="middle" fill="#2dd4bf" font-family="var(--font-sans)" font-weight="750" font-size="48">?</text>
+        </g>
+        <g class="question-rays" stroke="#a178ff" stroke-width="3" stroke-linecap="round">
+          <path d="M516 62L522 44M529 72L542 61M537 88L554 84" />
+        </g>
+      </g>
+      <path d="M467 183C475 178 486 182 488 191L487 211C485 219 477 223 470 218L460 210C455 204 459 196 464 196C458 192 461 185 467 183Z" fill="#41414b" stroke="#111217" stroke-width="2.5" />
+      <path d="M467 190L480 195M465 199L478 204M467 208L477 212" stroke="#1b1c23" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    <g class="robot-head">
+      <g transform="rotate(-12 377 201)">
+        <path d="M367 139L363 112" stroke="#74707e" stroke-width="6" stroke-linecap="round" />
+        <circle cx="362" cy="105" r="10" fill="#2dd4bf" stroke="#123a3a" stroke-width="2.5" />
+        <circle cx="359" cy="102" r="3" fill="#a5f3e5" />
+        <rect x="296" y="176" width="19" height="43" rx="9" fill="#393a44" stroke="#777080" stroke-width="1.5" />
+        <rect x="437" y="176" width="18" height="43" rx="9" fill="#30313a" stroke="#646071" stroke-width="1.5" />
+        <rect x="307" y="139" width="141" height="117" rx="38" fill="url(#lost-route-shell)" stroke="#9480b2" stroke-width="1.8" />
+        <path d="M323 158C334 144 412 142 430 160" stroke="#767080" stroke-width="2" stroke-linecap="round" />
+        <rect x="316" y="150" width="123" height="94" rx="31" fill="#14151b" stroke="#111217" stroke-width="4" />
+        <rect x="323" y="157" width="109" height="80" rx="26" fill="url(#lost-route-glass)" stroke="#34353e" stroke-width="1.5" />
+        <path d="M337 165Q372 157 405 165" stroke="#30333c" stroke-width="2" stroke-linecap="round" />
+        <g class="robot-gaze" fill="#2dd4bf">
+          <g class="robot-eyes"><rect x="343" y="179" width="13" height="24" rx="6.5" /><rect x="397" y="179" width="13" height="24" rx="6.5" /></g>
+          <path class="robot-frown" d="M369 219Q376 205 383 219" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
+          <path class="robot-smile" d="M368 211Q376 223 384 211" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
+        </g>
+        <circle cx="330" cy="217" r="2" fill="#42444d" /><circle cx="424" cy="217" r="2" fill="#42444d" />
+      </g>
+    </g>
+
+    <!-- The front of the zero occludes the torso, so the robot really peeks through it. -->
+    <path d="M291 231C306 273 337 296 377 296C421 296 454 264 468 222" stroke="url(#lost-route-digits)" stroke-width="55" stroke-linecap="round" />
+
+    <g class="robot-pointing-arm">
+      <path d="M336 237Q315 243 329 260" stroke="#1b1c23" stroke-width="23" stroke-linecap="round" />
+      <path d="M335 235Q319 242 330 258" stroke="#484751" stroke-width="17" stroke-linecap="round" />
+      <path d="M321 250C324 243 337 241 345 247L354 255C358 259 355 266 350 265L347 263L351 286C352 294 341 297 338 289L333 274C328 281 321 278 321 272C314 272 311 264 316 260C313 255 316 251 321 250Z" fill="url(#lost-route-glove)" stroke="#13141b" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M322 254L335 252M320 262L331 261M323 270L331 268M337 259L340 271" stroke="#191a21" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M320 247Q332 240 344 248" stroke="#8a72a6" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g stroke="#a178ff" stroke-width="2.5" stroke-linecap="round">
+      <path class="route-trace" d="M269 316C311 348 341 302 391 333S451 331 478 308S511 321 543 319" stroke-dasharray="7 8" />
+      <circle cx="263" cy="314" r="7" fill="#000" />
+      <path d="M546 312L558 324M558 312L546 324" />
+    </g>
+  </svg>
+  <button class="motion-toggle" type="button" aria-label="Pause robot animation" aria-pressed="false" title="Pause animation" hidden>
+    <span class="motion-icon" aria-hidden="true">
+      <svg class="pause-icon" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <svg class="play-icon" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="m7 4 9 6-9 6V4Z" fill="currentColor" /></svg>
+    </span>
+  </button>
+</lost-route-robot>
+
+<script>
+  class LostRouteRobot extends HTMLElement {
+    private cleanup?: AbortController;
+    private observer?: IntersectionObserver;
+
+    connectedCallback() {
+      this.cleanup?.abort();
+      this.cleanup = new AbortController();
+      this.observer?.disconnect();
+      const toggle = this.querySelector<HTMLButtonElement>('.motion-toggle');
+      if (!toggle) return;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let manuallyPaused = false;
+      let onScreen = true;
+      const sync = () => {
+        this.toggleAttribute('data-animated', !motion.matches);
+        this.toggleAttribute('data-paused', manuallyPaused || document.hidden || !onScreen);
+        toggle.hidden = motion.matches;
+        toggle.setAttribute('aria-label', manuallyPaused ? 'Resume robot animation' : 'Pause robot animation');
+        toggle.setAttribute('aria-pressed', String(manuallyPaused));
+        toggle.title = manuallyPaused ? 'Resume animation' : 'Pause animation';
+      };
+      toggle.addEventListener('click', () => { manuallyPaused = !manuallyPaused; sync(); }, { signal: this.cleanup.signal });
+      document.addEventListener('visibilitychange', sync, { signal: this.cleanup.signal });
+      motion.addEventListener('change', sync, { signal: this.cleanup.signal });
+      this.observer = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); });
+      this.observer.observe(this);
+      sync();
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.abort();
+      this.observer?.disconnect();
+    }
+  }
+
+  if (!customElements.get('lost-route-robot')) customElements.define('lost-route-robot', LostRouteRobot);
+</script>
+
+<style>
+  .robot-scene { --scene-duration: 9s; --point-home-angle: 0deg; position: relative; display: block; width: min(100%, 720px); margin-inline: auto; }
+  .robot-art { display: block; width: 100%; height: auto; overflow: visible; }
+  .robot-head { transform-origin: 377px 236px; }
+  .robot-body { transform-origin: 377px 277px; }
+  .robot-right-arm { transform-origin: 417px 235px; }
+  .robot-pointing-arm { transform-origin: 335px 237px; transform: rotate(var(--point-home-angle)); }
+  .robot-eyes { transform-origin: 377px 191px; }
+  .robot-smile { opacity: 1; }
+  .robot-frown { opacity: 0; }
+  .motion-toggle { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 20px; background: transparent; color: var(--color-muted); cursor: pointer; }
+  .motion-toggle[hidden] { display: none; }
+  .motion-icon { position: absolute; right: 6px; bottom: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); opacity: 0; transition: opacity var(--duration-fast) ease; }
+  .robot-scene:hover .motion-icon, .motion-toggle:focus-visible .motion-icon, .motion-toggle[aria-pressed='true'] .motion-icon { opacity: 1; }
+  .play-icon { display: none; }
+  .motion-toggle[aria-pressed='true'] .pause-icon { display: none; }
+  .motion-toggle[aria-pressed='true'] .play-icon { display: block; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .robot-scene[data-animated] .robot-head { animation: head-search var(--scene-duration) var(--ease-in-out-cubic) infinite both; }
+    .robot-scene[data-animated] .robot-gaze { animation: eyes-search var(--scene-duration) ease-in-out infinite both; }
+    .robot-scene[data-animated] .robot-eyes { animation: eyes-blink var(--scene-duration) linear infinite both; }
+    .robot-scene[data-animated] .robot-body { animation: body-shrug var(--scene-duration) ease-in-out infinite both; }
+    .robot-scene[data-animated] .robot-right-arm { animation: sign-shrug var(--scene-duration) var(--ease-out-quint) infinite both; }
+    .robot-scene[data-animated] .robot-sign { animation: sign-reveal var(--scene-duration) var(--ease-out-quint) infinite both; }
+    .robot-scene[data-animated] .question-rays { animation: question-notice var(--scene-duration) ease infinite both; }
+    .robot-scene[data-animated] .robot-pointing-arm { animation: point-home var(--scene-duration) var(--ease-out-quint) infinite both; }
+    .robot-scene[data-animated] .robot-frown { animation: puzzled-face var(--scene-duration) linear infinite both; }
+    .robot-scene[data-animated] .robot-smile { animation: friendly-face var(--scene-duration) linear infinite both; }
+    .robot-scene[data-animated] .route-trace { animation: route-search var(--scene-duration) ease-in-out infinite both; }
+  }
+  .robot-scene[data-paused] .robot-art * { animation-play-state: paused; }
+
+  @keyframes head-search {
+    0%, 2.5% { transform: rotate(0); }
+    7%, 12% { transform: translateX(-6px) rotate(-9deg); }
+    16.5%, 21.5% { transform: translateX(5px) rotate(11deg); }
+    25.5%, 29.5% { transform: translateY(-6px) rotate(3deg); }
+    37%, 100% { transform: rotate(0); }
+  }
+  @keyframes eyes-search { 0%, 2.5%, 24.5%, 50%, 100% { transform: translate(0); } 7%, 12% { transform: translateX(-7px); } 16.5%, 21.5% { transform: translateX(7px); } 38.5%, 45% { transform: translate(-3px, 4px); } }
+  @keyframes eyes-blink { 0%, 3%, 5%, 23%, 25%, 100% { transform: scaleY(1); } 4%, 24% { transform: scaleY(.12); } }
+  @keyframes body-shrug { 0%, 22%, 36%, 100% { transform: translateY(0); } 26.5%, 30% { transform: translateY(-6px); } }
+  @keyframes sign-shrug { 0%, 22%, 37%, 100% { transform: rotate(0); } 26.5%, 30% { transform: translateY(-6px) rotate(-8deg); } }
+  @keyframes sign-reveal { 0%, 21.5%, 100% { opacity: 0; transform: translateY(13px); } 26.5%, 95.5% { opacity: 1; transform: translateY(0); } }
+  @keyframes question-notice { 0%, 25.5%, 100% { opacity: 0; } 28.5%, 33.5% { opacity: 1; } 38.5%, 95.5% { opacity: .6; } }
+  @keyframes point-home { 0%, 22%, 100% { transform: rotate(23deg); } 26.5%, 30.5% { transform: translateY(-6px) rotate(40deg); } 39%, 43.5%, 50%, 95.5% { transform: rotate(var(--point-home-angle)); } 45.5% { transform: translateY(4px) rotate(var(--point-home-angle)); } }
+  @keyframes puzzled-face { 0%, 32.5%, 100% { opacity: 1; } 36.5%, 95.5% { opacity: 0; } }
+  @keyframes friendly-face { 0%, 32.5%, 100% { opacity: 0; } 36.5%, 95.5% { opacity: 1; } }
+  @keyframes route-search { 0%, 100% { stroke-dashoffset: 45; opacity: .35; } 32.5%, 95.5% { stroke-dashoffset: 0; opacity: 1; } }
+
+  @media (max-height: 700px) and (min-width: 601px) { .robot-scene { --point-home-angle: -75deg; } }
+  @media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+</style>

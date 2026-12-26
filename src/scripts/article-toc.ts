@@ -2,213 +2,141 @@
 // Copyright (c) 2023-present Starlight contributors; used under the MIT License.
 // https://github.com/withastro/starlight
 
-type TocEntry = {
-  id: string;
-  heading: HTMLElement;
-  links: HTMLAnchorElement[];
-  desktopLink?: HTMLAnchorElement;
-};
-
-const noop = () => {};
-
-function getLinkId(link: HTMLAnchorElement): string {
-  const rawId = link.hash.slice(1);
-  try {
-    return decodeURIComponent(rawId);
-  } catch {
-    return rawId;
-  }
-}
-
-function isVisible(element: HTMLElement): boolean {
-  const style = getComputedStyle(element);
-  return style.display !== 'none' && style.visibility !== 'hidden';
-}
-
-function jumpToHeading(heading: HTMLElement): void {
-  try {
-    heading.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
-  } catch {
-    heading.scrollIntoView({ block: 'start', inline: 'nearest' });
-  }
-}
-
-function keepLinkVisible(link: HTMLAnchorElement, container: HTMLElement): void {
-  const linkRect = link.getBoundingClientRect();
-  const containerRect = container.getBoundingClientRect();
-  const topOverflow = linkRect.top - containerRect.top;
-  const bottomOverflow = linkRect.bottom - containerRect.bottom;
-
-  if (topOverflow < 0) container.scrollTop += topOverflow;
-  else if (bottomOverflow > 0) container.scrollTop += bottomOverflow;
-}
-
-export function setupArticleToc(): () => void {
-  const article = document.querySelector<HTMLElement>('.article-prose');
-  const desktopToc = document.querySelector<HTMLElement>('.article-toc');
-  const mobileToc = document.querySelector<HTMLElement>('.article-toc-mobile');
-  const containers = [desktopToc, mobileToc].filter((element): element is HTMLElement => element !== null);
-  if (!article || !containers.length) return noop;
-
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(
-    '.article-toc a[href^="#"], .article-toc-mobile a[href^="#"]',
-  ));
-  const entriesById = new Map<string, TocEntry>();
-  for (const link of links) {
-    const id = getLinkId(link);
-    const heading = document.getElementById(id);
-    if (!id || !heading || !article.contains(heading)) continue;
-    const entry = entriesById.get(id) ?? { id, heading, links: [] };
-    entry.links.push(link);
-    if (desktopToc?.contains(link)) entry.desktopLink = link;
-    entriesById.set(id, entry);
-  }
-  const entries = [...entriesById.values()];
-  if (!entries.length) return noop;
-
-  const desktopNav = desktopToc?.querySelector<HTMLElement>('nav');
-  const desktopList = desktopNav?.querySelector<HTMLOListElement>('ol');
-  const header = document.querySelector<HTMLElement>('.site-header');
-  let activeId = '';
-  let frame = 0;
-  let disposed = false;
-  let intersectionObserver: IntersectionObserver | undefined;
-  let resizeObserver: ResizeObserver | undefined;
-
-  const hasVisibleToc = () => containers.some(isVisible);
-  const markerOffset = () => (header?.getBoundingClientRect().height ?? 0) + 24;
-
-  const setActive = (entry: TocEntry, keepVisible = true) => {
-    if (entry.id !== activeId) {
-      activeId = entry.id;
-      for (const link of links) {
-        if (getLinkId(link) === activeId) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    }
-
-    if (desktopToc && desktopNav && desktopList && isVisible(desktopToc) && entry.desktopLink) {
-      if (keepVisible) keepLinkVisible(entry.desktopLink, desktopNav);
-      const linkRect = entry.desktopLink.getBoundingClientRect();
-      const listRect = desktopList.getBoundingClientRect();
-      const linkHeight = Math.max(1, linkRect.height);
-      desktopList.style.setProperty('--toc-indicator-y', `${linkRect.top - listRect.top}px`);
-      desktopList.style.setProperty('--toc-indicator-scale', `${linkHeight}`);
-      desktopList.style.setProperty('--toc-indicator-top', `${linkRect.top - listRect.top}px`);
-      desktopList.style.setProperty('--toc-indicator-height', `${linkHeight}px`);
-      desktopNav.dataset.active = '';
-    } else {
-      desktopNav?.removeAttribute('data-active');
-    }
-  };
+function watchTable(table: HTMLTableElement, index: number) {
+  const scroller = document.createElement('div');
+  scroller.className = 'article-table-scroll';
+  const hint = document.createElement('p');
+  hint.className = 'article-table-hint';
+  hint.textContent = 'Scroll sideways to see more columns';
+  hint.id = `article-table-hint-${index}`;
+  hint.hidden = true;
+  table.before(hint, scroller);
+  scroller.append(table);
 
   const update = () => {
-    frame = 0;
-    if (disposed || !hasVisibleToc()) return;
-
-    const marker = markerOffset() + 16;
-    let current = entries[0];
-    for (const entry of entries) {
-      if (entry.heading.getBoundingClientRect().top <= marker) current = entry;
-      else break;
+    hint.hidden = scroller.scrollWidth <= scroller.clientWidth + 1;
+    if (hint.hidden) {
+      for (const key of ['tabindex', 'role', 'aria-label', 'aria-describedby']) scroller.removeAttribute(key);
+    } else {
+      scroller.tabIndex = 0;
+      scroller.setAttribute('role', 'region');
+      scroller.setAttribute('aria-label', 'Horizontally scrollable table');
+      scroller.setAttribute('aria-describedby', hint.id);
     }
-    const scrollY = window.scrollY || window.pageYOffset;
-    if (scrollY > 0 && window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
-      current = entries[entries.length - 1];
-    } else if (document.documentElement.scrollHeight <= window.innerHeight + 2 && window.location.hash) {
-      const rawHashId = window.location.hash.slice(1);
-      let hashId = rawHashId;
-      try {
-        hashId = decodeURIComponent(rawHashId);
-      } catch {
-        // Keep the raw fragment when a URL contains malformed percent encoding.
-      }
-      const hashEntry = entries.find((entry) => entry.id === hashId);
-      if (hashEntry) current = hashEntry;
-    }
-    setActive(current);
   };
-
-  const schedule = () => {
-    if (disposed || frame) return;
+  // Toggling the hint changes the article height. Apply it after resize delivery.
+  let frame = 0;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(frame);
     frame = requestAnimationFrame(update);
+  });
+  observer.observe(scroller);
+  observer.observe(table);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
   };
+}
 
-  const getRootMargin = () => {
-    const top = markerOffset();
-    const bottom = Math.max(0, window.innerHeight - top - 32);
-    return `-${top}px 0px -${bottom}px 0px`;
+export function setupArticleToc() {
+  const article = document.querySelector<HTMLElement>('.article-prose');
+  const rail = document.querySelector<HTMLElement>('.article-toc');
+  const meter = document.querySelector<HTMLProgressElement>('.reading-progress');
+  if (!article || !rail || !meter) return;
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  const menu = rail.querySelector<HTMLElement>('.contents');
+  const jump = rail.querySelector<HTMLButtonElement>('.jump');
+  const nav = rail.querySelector('nav');
+  const sizes = rail.querySelector<HTMLElement>('.sizes')!;
+  const [minus, reset, plus] = sizes.querySelectorAll('button');
+  let active: HTMLAnchorElement | undefined;
+  const entries = [...rail.querySelectorAll<HTMLAnchorElement>('a')].flatMap((link) => {
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!heading || !article.contains(heading)) return [];
+    heading.tabIndex = -1;
+    // Leave URL changes and scroll restoration to Astro's same-page navigation.
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      heading.focus({ preventScroll: true });
+    }, { signal });
+    return [{ link, heading }];
+  });
+
+  const close = () => {
+    if (jump?.getAttribute('aria-expanded') === 'true') jump.setAttribute('aria-expanded', 'false');
   };
-
-  const stopObservers = () => {
-    intersectionObserver?.disconnect();
-    resizeObserver?.disconnect();
-    intersectionObserver = undefined;
-    resizeObserver = undefined;
-  };
-
-  const startObservers = () => {
-    if (!hasVisibleToc()) {
-      stopObservers();
-      return;
+  jump?.addEventListener('click', () => {
+    jump.setAttribute('aria-expanded', String(jump.getAttribute('aria-expanded') !== 'true'));
+    if (nav && active && nav.clientHeight) nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+  }, { signal });
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && jump?.getAttribute('aria-expanded') === 'true') {
+      close();
+      jump.focus({ preventScroll: true });
     }
-    if (!intersectionObserver && 'IntersectionObserver' in window) {
-      intersectionObserver = new IntersectionObserver(() => schedule(), { rootMargin: getRootMargin() });
-      for (const entry of entries) intersectionObserver.observe(entry.heading);
+  }, { signal });
+  for (const type of ['pointerdown', 'focusin']) {
+    document.addEventListener(type, (event) => {
+      if (event.target instanceof Node && !menu?.contains(event.target)) close();
+    }, { signal });
+  }
+
+  const readingLine = () => jump?.offsetHeight ? 165 : 100;
+  let scale = 100;
+  const resizeText = (next: number) => {
+    const marker = readingLine();
+    const anchor = [...article.children].find((block) => block.getBoundingClientRect().bottom > marker);
+    const before = anchor?.getBoundingClientRect().top ?? 0;
+    scale = next;
+    minus.disabled = scale === 90;
+    plus.disabled = scale === 130;
+    reset.textContent = `${scale}%`;
+    article.style.setProperty('--scale', String(scale / 100));
+    if (anchor && article.getBoundingClientRect().top < 0) {
+      scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
     }
-    if (!resizeObserver && 'ResizeObserver' in window) {
-      resizeObserver = new ResizeObserver(() => schedule());
-      resizeObserver.observe(article);
-      if (desktopNav) resizeObserver.observe(desktopNav);
-      if (header) resizeObserver.observe(header);
-    }
   };
+  minus.addEventListener('click', () => resizeText(scale - 10), { signal });
+  reset.addEventListener('click', () => resizeText(100), { signal });
+  plus.addEventListener('click', () => resizeText(scale + 10), { signal });
+  rail.dataset.ready = '';
+  sizes.hidden = meter.hidden = false;
 
-  const refreshObservers = () => {
-    if (hasVisibleToc()) startObservers();
-    else stopObservers();
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const end = article.getBoundingClientRect().bottom + scrollY - innerHeight;
+    meter.value = scrollY >= end - 1 ? 100 : 100 * scrollY / end;
+    if (!entries.length || !nav) return;
+
+    const marker = readingLine();
+    const current = scrollY >= end - 1 ? entries.at(-1)!
+      : entries.findLast(({ heading }) => heading.getBoundingClientRect().top <= marker) ?? entries[0];
+    if (current.link === active) return;
+    active?.removeAttribute('aria-current');
+    active = current.link;
+    active.setAttribute('aria-current', 'location');
+
+    const bounds = nav.getBoundingClientRect();
+    const link = active.getBoundingClientRect();
+    if (link.top < bounds.top) nav.scrollTop += link.top - bounds.top;
+    else if (link.bottom > bounds.bottom) nav.scrollTop += link.bottom - bounds.bottom;
   };
-
-  const handleResize = () => {
-    intersectionObserver?.disconnect();
-    intersectionObserver = undefined;
-    refreshObservers();
-    schedule();
-  };
-
-  const handleClick = (event: MouseEvent) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const link = target.closest<HTMLAnchorElement>('.article-toc a[href^="#"], .article-toc-mobile a[href^="#"]');
-    if (!link) return;
-    const entry = entries.find((candidate) => candidate.links.includes(link));
-    if (!entry) return;
-
-    event.preventDefault();
-    setActive(entry);
-    jumpToHeading(entry.heading);
-    if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
-    schedule();
-  };
-
-  document.addEventListener('click', handleClick);
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', handleResize);
-  window.addEventListener('hashchange', schedule);
-  window.addEventListener('popstate', schedule);
-  document.fonts?.ready.then(schedule).catch(noop);
-  refreshObservers();
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  const tables = [...article.querySelectorAll('table')].map(watchTable);
+  const observer = new ResizeObserver(schedule);
+  observer.observe(article);
+  observer.observe(document.querySelector('.article-shell')!);
+  addEventListener('scroll', schedule, { passive: true, signal });
+  addEventListener('resize', schedule, { signal });
   update();
 
-  return () => {
-    disposed = true;
-    stopObservers();
-    document.removeEventListener('click', handleClick);
-    window.removeEventListener('scroll', schedule);
-    window.removeEventListener('resize', handleResize);
-    window.removeEventListener('hashchange', schedule);
-    window.removeEventListener('popstate', schedule);
-    if (frame) cancelAnimationFrame(frame);
-  };
+  document.addEventListener('astro:before-swap', () => {
+    controller.abort();
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    tables.forEach((disconnect) => disconnect());
+  }, { once: true });
 }

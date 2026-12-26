@@ -1,0 +1,147 @@
+---
+const jobs = [
+  {
+    employer: 'A*STAR',
+    role: 'Research Assistant · Final Year Project',
+    period: 'Jun 2026 – Present',
+    description: 'For my final year project, I’m studying four multi-agent AI systems. I map how their agents communicate and where each system places trust.',
+  },
+  {
+    employer: 'NCS Singapore',
+    role: 'Cyber Special Operations Intern',
+    period: 'Jan 2026 – May 2026',
+    description: 'I worked with the R&D team on prompt injection defenses and built a multi-agent tool to help review vulnerabilities.',
+  },
+  {
+    employer: 'NUS–NCS Joint Laboratory',
+    role: 'Research Assistant · Cybersecurity',
+    period: 'May 2025 – Aug 2025',
+    description: 'I tested five applications built with language models and studied how security teams respond to more than 50 types of attacks.',
+  },
+  {
+    employer: 'NTU Singapore',
+    role: 'Undergraduate Researcher · URECA',
+    period: 'Aug 2024 – Jun 2025',
+    description: 'I built a research assistant that connects patterns in business data to relevant papers and drafts literature reviews.',
+  },
+  {
+    employer: 'Impelox Tech',
+    role: 'Data Science Intern',
+    period: 'Dec 2024 – Jan 2025',
+    description: 'I built a Python service for running language models locally and coordinated four AI agents across analytics, project management, testing and development.',
+  },
+  {
+    employer: 'Impelox Tech',
+    role: 'AI & Machine Learning Intern',
+    period: 'May 2024 – Aug 2024',
+    description: 'I built a search tool for documents and web pages using SQLite and ChromaDB. I also developed a tool for summarizing conversations.',
+  },
+] as const;
+---
+
+<div class="roles">
+  {jobs.map((job) => (
+    <details class="job">
+      <summary class="job-toggle">
+        <span class="employer">{job.employer}</span>
+        <span class="role">{job.role}</span>
+        <span class="period">{job.period}</span>
+        <span class="cross" aria-hidden="true"></span>
+      </summary>
+      <div><p>{job.description}</p></div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .roles {
+    --node: clamp(9px, .7vw, 12px);
+    --inset: clamp(32px, 3.25vw, 52px);
+    --date: clamp(218px, 27%, 360px);
+    --size: clamp(28px, 2.7vw, 42px);
+    --pad: clamp(20px, 1.8vw, 28px);
+    --center: calc(var(--pad) + var(--size) * .56);
+  }
+  .job { position: relative; padding-left: var(--inset); }
+  .job::before, .job:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: var(--center);
+    left: calc(var(--node) / 2);
+    pointer-events: none;
+  }
+  .job:not(:last-child)::after { height: 100%; width: 1px; background: #8c81bc; }
+  .job:first-child::after { background: linear-gradient(#ffbf91, #8c81bc); }
+  .job::before {
+    z-index: 1;
+    width: var(--node);
+    height: var(--node);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--past);
+    box-shadow: 0 0 0 5px var(--canvas);
+    transition: box-shadow .3s;
+  }
+  .job:first-child::before {
+    background: var(--current);
+    box-shadow: 0 0 0 5px var(--canvas), 0 0 22px 5px #ffb28066;
+  }
+  .job:not(:first-child):is([open], :has(summary:is(:hover, :focus-visible)))::before {
+    box-shadow: 0 0 0 5px var(--canvas), 0 0 18px 5px #a796ff66;
+  }
+  summary {
+    display: grid;
+    grid-template-columns: var(--date) 1fr 26px;
+    grid-template-areas: 'dates company sign' '. position sign';
+    align-items: center;
+    row-gap: 6px;
+    padding: var(--pad) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .employer {
+    grid-area: company;
+    font: 550 var(--size)/1.12 var(--display);
+    letter-spacing: -.047em;
+    transition: color .25s;
+    padding-right: 12px;
+  }
+  .role, .period { font-size: clamp(16px, 1.32vw, 21px); color: var(--sub); letter-spacing: -.015em; }
+  .role { grid-area: position; line-height: 1.35; padding-right: 12px; }
+  .period { grid-area: dates; align-self: start; line-height: calc(var(--size) * 1.12); font-variant-numeric: tabular-nums; }
+  .cross { grid-area: sign; display: grid; place-items: center; position: relative; justify-self: end; width: 22px; height: 22px; }
+  .cross::before, .cross::after { position: absolute; content: ''; width: 80%; border-top: 1.6px solid currentColor; }
+  .cross::after { transform: rotate(90deg); transition: transform .35s; }
+  [open] .cross::after { transform: rotate(0); }
+  summary:is(:hover, :focus-visible) .employer, [open] .cross { color: var(--tint); }
+  .job::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .4s cubic-bezier(.2, .66, .18, 1), opacity .3s, content-visibility .4s allow-discrete;
+  }
+  .job[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+  .job > div { min-height: 0; overflow: hidden; }
+  p {
+    margin-left: var(--date);
+    max-width: 61ch;
+    padding: 0 30px 20px 0;
+    line-height: 1.62;
+    font-size: clamp(16px, 1.18vw, 21px);
+    text-wrap: pretty;
+  }
+  @media (max-width: 760px) {
+    .roles { --inset: 27px; --size: clamp(24px, 5vw, 30px); --center: calc(var(--pad) + 10px); }
+    summary { grid-template-columns: 1fr 22px; grid-template-areas: 'dates sign' 'company sign' 'position sign'; }
+    .period { font-size: 14px; line-height: 20px; }
+    .role { font-size: 15px; }
+    p { margin-left: 0; padding-right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .job::details-content { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .job::before, .job:not(:last-child)::after { background: CanvasText; }
+  }
+</style>

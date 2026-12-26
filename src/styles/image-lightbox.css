@@ -1,6 +1,6 @@
-.article-prose img[data-image-zoom] { cursor: zoom-in; }
-.article-prose img[data-image-zoom]:focus-visible {
-  outline: 3px solid var(--color-teal);
+.article-shell img[data-image-zoom] { cursor: zoom-in; }
+.article-shell img[data-image-zoom]:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .image-lightbox {
@@ -19,7 +19,7 @@
   touch-action: pan-x pan-y pinch-zoom;
 }
 .image-lightbox[open] { display: grid; place-items: center; }
-.image-lightbox::backdrop { background: rgb(8 10 16 / 96%); }
+.image-lightbox::backdrop { background: rgb(9 9 39 / 96%); }
 .image-lightbox__figure {
   display: grid;
   justify-items: center;
@@ -39,7 +39,7 @@
   text-align: center;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #e1e3e9;
+  color: var(--prose);
   overflow-wrap: anywhere;
 }
 .image-lightbox__close {
@@ -53,12 +53,12 @@
   height: 44px;
   border: 1px solid rgb(255 255 255 / 40%);
   border-radius: 50%;
-  background: #20242d;
+  background: var(--reader-panel);
   color: #fff;
   cursor: pointer;
 }
-.image-lightbox__close:hover { background: #363d48; }
-.image-lightbox__close:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; }
+.image-lightbox__close:hover { background: #29295b; }
+.image-lightbox__close:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* Only our same-document transition uses these rules. Preserve Astro's names. */
 html[data-image-lightbox-transition]::view-transition-group(*) {

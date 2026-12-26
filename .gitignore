@@ -24,18 +24,26 @@ pnpm-debug.log*
 .idea/
 .vscode/
 ref_images/
-tests/
 .codex/
 
 # local visual review artifacts
 .impeccable/
+.taste-skill/
+.env.local
 
 # graphify
 graphify-out/
 
 docs/
 
+.agents/
+.claude/
+.playwright-mcp/
+skills-lock.json
 AGENTS.md
 CLAUDE.md
 DESIGN.md
 PRODUCT.md
+
+# Local source documents
+/temp/

@@ -1,25 +1,36 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ArticleCardData, ContentKind } from '../types/content';
 import { readingMinutes } from './reading-time';
+import { articleHref, compareNewest, selectFeatured } from './publishing';
+export { articleHref, compareNewest };
 
 type PublishedEntry = CollectionEntry<'blog'> | CollectionEntry<'writeups'>;
-
-export function compareNewest(a: { data: { pubDate: Date }; id: string }, b: { data: { pubDate: Date }; id: string }): number {
-  return b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id);
-}
-
-export function articleHref(kind: ContentKind, id: string): string {
-  return `/${kind}/${id.split('/').map(encodeURIComponent).join('/')}/`;
-}
 
 export async function getPublishedEntries<K extends ContentKind>(kind: K): Promise<CollectionEntry<K>[]> {
   const entries = await getCollection(kind, ({ data }) => !data.draft);
   return entries.sort(compareNewest);
 }
 
+const motifs = ['unclaimed', 'takeoff', 'dutybound', 'hero'];
+
+export function getPresentation(entry: PublishedEntry) {
+  const { collection, id, data } = entry;
+  const key = collection + '/' + id;
+  const fallback = [...key].reduce((sum, char) => sum + char.charCodeAt(0), 0) % motifs.length;
+  return {
+    displayTitle: entry.collection === 'writeups' ? entry.data.machine : data.title,
+    displayHeadline: data.displayHeadline,
+    deck: data.deck,
+    os: entry.collection === 'writeups' ? entry.data.os : undefined,
+    artworkUrl: '/art/' + (data.artwork ?? motifs[fallback]) + '.webp',
+    transitionName: 'story-' + key.replace(/[^a-zA-Z0-9-]/g, (char) => '_' + char.charCodeAt(0) + '_'),
+  };
+}
+
 function entryToCard(entry: PublishedEntry): ArticleCardData {
   const { data } = entry;
   return {
+    ...getPresentation(entry),
     kind: entry.collection,
     href: articleHref(entry.collection, entry.id),
     title: data.title,
@@ -42,6 +53,9 @@ export async function getFeaturedCards(limit = 3): Promise<ArticleCardData[]> {
   if (limit <= 0) return [];
   const [blog, writeups] = await Promise.all([getPublishedEntries('blog'), getPublishedEntries('writeups')]);
   const all = [...blog, ...writeups].sort(compareNewest).map(entryToCard);
-  const featured = all.filter((card) => card.featured);
-  return (featured.length ? featured : all).slice(0, limit);
+  return selectFeatured(all, limit);
+}
+
+export async function getFeaturedWriteups(): Promise<ArticleCardData[]> {
+  return selectFeatured(await getPublishedCards('writeups'));
 }
