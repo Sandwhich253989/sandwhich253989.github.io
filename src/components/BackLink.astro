@@ -16,5 +16,5 @@ const label = collection === 'blog' ? 'All posts' : 'All writeups';
 
 <style>
   .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-  .back-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .back-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
 </style>

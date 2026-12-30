@@ -24,16 +24,6 @@ function initializeArchive() {
   sort.value = state.sort;
   root.dataset.ready = '';
 
-  // Keep horizontally scrolling filters and titles in view without moving the page.
-  function reveal(button: HTMLElement) {
-    const strip = button.parentElement!;
-    if (strip.scrollWidth <= strip.clientWidth) return;
-    const left = button.getBoundingClientRect().left - strip.getBoundingClientRect().left;
-    if (left < 0 || left + button.offsetWidth > strip.clientWidth) {
-      strip.scrollLeft += left - (strip.clientWidth - button.offsetWidth) / 2;
-    }
-  }
-
   function show(parent: HTMLElement, nodes: HTMLElement[]) {
     if (parent.children.length !== nodes.length || nodes.some((node, i) => node !== parent.children[i])) {
       parent.replaceChildren(...nodes);
@@ -51,7 +41,6 @@ function initializeArchive() {
         ? normalize(button.dataset.os ?? '') === normalize(state.os)
         : button.dataset.tag !== undefined && normalize(button.dataset.tag) === normalize(state.tag);
       button.ariaPressed = String(active);
-      if (active) reveal(button);
     }
 
     const filtered = !!(state.query || state.tag || state.os);
@@ -65,7 +54,6 @@ function initializeArchive() {
     }
     show(entries, matches.map(card => card.button));
     show(detail, index && selected ? [selected.link] : matches.map(card => card.link));
-    if (index && selected) reveal(selected.button);
 
     const url = archiveUrl(new URL(location.href), state);
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.collections a, #shelf a')) {
@@ -116,10 +104,6 @@ function initializeArchive() {
     event.preventDefault();
     input.focus();
     input.select();
-  }, { signal: controller.signal });
-  window.addEventListener('resize', () => {
-    const selected = entries.querySelector<HTMLButtonElement>('[aria-pressed=true]');
-    if (selected) reveal(selected);
   }, { signal: controller.signal });
   document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
   render();

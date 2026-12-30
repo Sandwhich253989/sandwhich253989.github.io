@@ -47,12 +47,12 @@ for (const heading of toc) {
 <style>
   .article-toc { position: sticky; top: 96px; color: var(--reader-muted); }
   nav { max-height: calc(100dvh - 190px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 0 6px 0 16px; margin-left: -16px; }
-  strong { display: block; color: var(--text); font-size: 17px; letter-spacing: -.03em; margin-bottom: 12px; }
-  ol ol { padding-left: 14px; }
-  a { display: block; position: relative; padding: 7.5px 0; }
-  a:hover { color: var(--reader-link); text-decoration: underline; text-underline-offset: 5px; }
-  a[aria-current] { color: var(--reader-link); font-weight: 620; }
-  a[aria-current]::before { content: ''; width: 4px; background: linear-gradient(#6fc1ff, #ff9dbb); border-radius: 2px; position: absolute; left: -15px; inset-block: 11px; }
+  strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 12px; }
+  ol ol { padding-left: 16px; }
+  a { display: block; position: relative; padding: 8px 0; }
+  a:is(:hover, :focus-visible) { color: var(--reader-link); text-decoration: underline; text-underline-offset: 4px; }
+  a[aria-current] { color: var(--reader-link); font-weight: 600; }
+  a[aria-current]::before { content: ''; width: 4px; background: linear-gradient(#6fc1ff, #ff9dbb); border-radius: 2px; position: absolute; left: -16px; inset-block: 12px; }
   .jump { display: none; }
   .sizes:not([hidden]) { display: flex; border-radius: 12px; background: var(--reader-panel); width: fit-content; }
   .contents + .sizes { margin-top: 28px; }
@@ -90,7 +90,7 @@ for (const heading of toc) {
       width: min(100%, 330px);
       max-height: calc(100dvh - var(--reader-offset, 0px) - 84px);
       margin: 0;
-      padding: 12px 26px;
+      padding: 12px 24px;
       background: #202046;
       border-radius: 12px;
       box-shadow: 0 18px 44px #030318aa;
@@ -99,7 +99,7 @@ for (const heading of toc) {
     .contents + .sizes { margin: 0; }
   }
   @media (max-width: 680px) {
-    .article-toc { margin-bottom: 10px; }
+    .article-toc { margin-bottom: 12px; }
     .sizes button { padding: 0 7px; min-width: 42px; }
   }
   @media (max-width: 360px) {

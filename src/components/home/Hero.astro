@@ -30,7 +30,7 @@
     display: grid;
     grid-template-rows: 1fr auto;
     min-height: 100svh;
-    padding: var(--nav-size) clamp(22px, 5vw, 110px) 0;
+    padding: var(--nav-size) clamp(24px, 5vw, 112px) 0;
     background: var(--hero-base);
   }
 
@@ -57,18 +57,17 @@
   .intro { align-self: center; text-align: center; padding: 60px 0 5vh; }
   h1 {
     margin-left: -.07em;
-    font: 540 10.55vw/1.12 var(--display);
+    font: 540 9.5vw/1.12 var(--display);
     letter-spacing: -.06em;
     white-space: nowrap;
     animation: reveal 1.12s cubic-bezier(.23, .74, .31, 1);
   }
   p {
     max-width: 44ch;
-    margin: 35px auto 0;
+    margin: 32px auto 0;
     font-size: clamp(19px, 1.67vw, 32px);
-    line-height: 1.38;
+    line-height: 1.44;
     font-weight: 440;
-    letter-spacing: -.025em;
     text-wrap: balance;
   }
   .actions, .actions a, .scan:not([hidden]) { display: flex; align-items: center; }
@@ -76,11 +75,11 @@
     justify-content: space-between;
     font-size: clamp(16px, 1.18vw, 23px);
     font-weight: 520;
-    padding: 26px 0 clamp(34px, 5vh, 70px);
+    padding: 24px 0 clamp(32px, 5vh, 72px);
   }
   .actions a, .scan { min-height: 44px; gap: 12px; }
-  .actions svg { transition: transform .25s; }
-  .actions a:hover svg { transform: translateY(5px); }
+  .actions svg { transition: transform var(--duration-fast) var(--ease); }
+  .actions a:is(:hover, :focus-visible) svg { transform: translateY(4px); }
   .scan span {
     position: relative;
     width: 47px;
@@ -110,20 +109,19 @@
     to { clip-path: inset(-2% -3%); letter-spacing: -.06em; }
   }
   @media (max-width: 840px) {
-    h1 { font-size: 10.35vw; }
     p { max-width: 38ch; }
   }
   @media (max-width: 760px) {
     .intro { padding: 32px 0; }
   }
   @media (max-width: 680px) {
-    h1 { font-size: 16.75vw; line-height: .98; }
+    h1 { font-size: 16.75vw; line-height: 1.04; }
     h1 span { display: block; }
-    p { max-width: 32ch; font-size: 18px; margin-top: 30px; }
+    p { max-width: 32ch; font-size: 18px; margin-top: 24px; }
     .light img { object-fit: cover; object-position: 72% center; }
     #about::after { background: linear-gradient(#03052588, transparent 20%, #03032075 38%, #03041a80 70%, #07072866); }
     .actions { font-size: 15px; }
-    .scan, .actions a { gap: 7px; }
+    .scan, .actions a { gap: 8px; }
   }
   @media (max-width: 520px) {
     .scan span { width: 42px; }

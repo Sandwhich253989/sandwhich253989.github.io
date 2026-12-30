@@ -91,10 +91,10 @@ const jobs = [
   }
   summary {
     display: grid;
-    grid-template-columns: var(--date) 1fr 26px;
+    grid-template-columns: var(--date) 1fr 24px;
     grid-template-areas: 'dates company sign' '. position sign';
     align-items: center;
-    row-gap: 6px;
+    row-gap: 8px;
     padding: var(--pad) 0;
     cursor: pointer;
     list-style: none;
@@ -103,14 +103,15 @@ const jobs = [
   .employer {
     grid-area: company;
     font: 550 var(--size)/1.12 var(--display);
-    letter-spacing: -.047em;
+    letter-spacing: -.035em;
     transition: color .25s;
     padding-right: 12px;
+    overflow-wrap: anywhere;
   }
-  .role, .period { font-size: clamp(16px, 1.32vw, 21px); color: var(--sub); letter-spacing: -.015em; }
-  .role { grid-area: position; line-height: 1.35; padding-right: 12px; }
+  .role, .period { font-size: clamp(16px, 1.32vw, 21px); color: var(--sub); }
+  .role { grid-area: position; line-height: 1.44; padding-right: 12px; }
   .period { grid-area: dates; align-self: start; line-height: calc(var(--size) * 1.12); font-variant-numeric: tabular-nums; }
-  .cross { grid-area: sign; display: grid; place-items: center; position: relative; justify-self: end; width: 22px; height: 22px; }
+  .cross { grid-area: sign; display: grid; place-items: center; position: relative; justify-self: end; width: 24px; height: 24px; }
   .cross::before, .cross::after { position: absolute; content: ''; width: 80%; border-top: 1.6px solid currentColor; }
   .cross::after { transform: rotate(90deg); transition: transform .35s; }
   [open] .cross::after { transform: rotate(0); }
@@ -126,14 +127,14 @@ const jobs = [
   p {
     margin-left: var(--date);
     max-width: 61ch;
-    padding: 0 30px 20px 0;
+    padding: 0 32px 20px 0;
     line-height: 1.62;
     font-size: clamp(16px, 1.18vw, 21px);
     text-wrap: pretty;
   }
   @media (max-width: 760px) {
-    .roles { --inset: 27px; --size: clamp(24px, 5vw, 30px); --center: calc(var(--pad) + 10px); }
-    summary { grid-template-columns: 1fr 22px; grid-template-areas: 'dates sign' 'company sign' 'position sign'; }
+    .roles { --inset: 28px; --size: clamp(24px, 5vw, 30px); --center: calc(var(--pad) + 10px); }
+    summary { grid-template-columns: minmax(0, 1fr) 24px; grid-template-areas: 'dates sign' 'company sign' 'position sign'; }
     .period { font-size: 14px; line-height: 20px; }
     .role { font-size: 15px; }
     p { margin-left: 0; padding-right: 0; }

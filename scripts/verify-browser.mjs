@@ -53,6 +53,13 @@ try {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await assertFits(page);
+      if (path === '/writeups/') {
+        await find('main[data-layout=index][data-ready]').waitFor();
+        for (const selector of ['.filters', '.entries']) {
+          assert.ok(await find(selector).evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+            `${selector} requires horizontal scrolling at ${width}px`);
+        }
+      }
     }
     console.log('Route and responsive layout passed', path);
   }
@@ -99,7 +106,11 @@ try {
   await find('[data-tag=HTB]').click();
   await find('.order select').selectOption('title');
   assert.equal(await find('button.entry .name').first().textContent(), 'DutyBound');
-  await find('.entry').filter({ hasText: 'TakeOff' }).click();
+  const titlePositions = () => find('.entry .name').evaluateAll(names => names.map(name => name.getBoundingClientRect().left));
+  const beforeSelection = await titlePositions();
+  await find('.entry').filter({ hasText: 'TakeOff' }).press('Enter');
+  assert.equal(await find('a.preview').getAttribute('href'), writeups[1]);
+  assert.deepEqual(await titlePositions(), beforeSelection);
   await find('[data-view=gallery]').click();
   assert.equal(await find('a.story').count(), 4);
   await capture('gallery');
