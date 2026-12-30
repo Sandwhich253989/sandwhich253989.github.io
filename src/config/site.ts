@@ -10,5 +10,5 @@ interface UiConfig {
 
 export const ui: UiConfig = {
   postAccent: { headings: false, codeTokens: 'vivid' },
-  scrollbar: { enabled: true, variant: 'aurora' },
+  scrollbar: { enabled: false, variant: 'aurora' },
 };
