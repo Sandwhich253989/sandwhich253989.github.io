@@ -9,114 +9,69 @@ await mkdir(out, { recursive: true });
 const browser = await launchBrowser();
 
 try {
+  const page = await browser.newPage({ hasTouch: true });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const missing = base + '/this-route-does-not-exist/nested/';
+  const response = await page.goto(missing);
+  assert.equal(response.status(), 404);
+  await page.getByRole('heading', { name: '404. Page not found' }).waitFor();
+  const home = page.locator('.home-key');
+  const keys = page.locator('.switches button');
+  await page.locator('.switches button:enabled').first().waitFor();
+  assert.equal(await keys.count(), 3);
+  await page.evaluate(() => document.fonts.ready);
+
   for (const [width, height] of [[1440, 1000], [1440, 900], [1366, 768], [1280, 720], [768, 844], [390, 844], [390, 667], [320, 844], [320, 568], [844, 390], [667, 375]]) {
-    const page = await browser.newPage({ viewport: { width, height } });
-    page.setDefaultTimeout(5000);
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    const response = await page.goto(`${base}/this-route-does-not-exist`, { waitUntil: 'networkidle' });
-    assert.equal(response.status(), 404, 'missing URLs must retain their 404 status');
-    assert.equal(await page.locator('main h1').count(), 1);
-    assert.equal(await page.locator('lost-route-robot').count(), 1, 'missing routes show the robot scene');
-    await page.getByRole('button', { name: 'Pause robot animation' }).waitFor({ state: 'visible' });
-    const animation = await page.locator('lost-route-robot').evaluate((scene) => {
-      const animations = scene.getAnimations({ subtree: true });
-      return animations.map((item) => ({ duration: item.effect.getTiming().duration, iterations: item.effect.getTiming().iterations }));
-    });
-    assert.ok(animation.length > 0, 'the scene has an authored animation');
-    assert.ok(animation.every((item) => item.iterations === Infinity && item.duration === 9000), 'the animation repeats on a nine-second cycle');
-    if (width === 1440 && height === 1000) {
-      const poses = [];
-      for (const [name, time] of [['search-left', 850], ['search-right', 1750], ['shrug', 2650], ['point-home', 4600]]) {
-        poses.push(await page.locator('lost-route-robot').evaluate(async (scene, time) => {
-          for (const animation of scene.getAnimations({ subtree: true })) animation.currentTime = time;
-          await new Promise(requestAnimationFrame);
-          return {
-            head: getComputedStyle(scene.querySelector('.robot-head')).transform,
-            arm: getComputedStyle(scene.querySelector('.robot-pointing-arm')).transform,
-            sign: Number(getComputedStyle(scene.querySelector('.robot-sign')).opacity),
-          };
-        }, time));
-        await page.screenshot({ path: fileURLToPath(new URL(`${name}.png`, out)) });
-      }
-      assert.notEqual(poses[0].head, poses[1].head, 'the robot visibly turns to search in both directions');
-      assert.notEqual(poses[2].arm, poses[3].arm, 'the robot moves from its shrug to pointing home');
-      assert.equal(poses[0].sign, 0, 'the question is revealed after searching');
-      assert.equal(poses[3].sign, 1, 'the final pose keeps the reference question sign');
-      const resting = await page.locator('lost-route-robot').evaluate((scene) => {
-        const snapshot = (time) => {
-          for (const animation of scene.getAnimations({ subtree: true })) animation.currentTime = time;
-          return ['.robot-head', '.robot-pointing-arm', '.robot-sign', '.robot-gaze'].map((selector) => {
-            const style = getComputedStyle(scene.querySelector(selector));
-            return [style.transform, style.opacity];
-          });
-        };
-        return [snapshot(4700), snapshot(8200)];
-      });
-      assert.deepEqual(resting[0], resting[1], 'the robot holds its final pose for several seconds between cycles');
-    }
-    await page.locator('lost-route-robot').evaluate((scene) => {
-      for (const animation of scene.getAnimations({ subtree: true })) animation.currentTime = 4700;
-    });
-    const pointingAlignment = await page.evaluate(() => {
-      const arm = document.querySelector('.robot-pointing-arm');
-      const matrix = arm.getScreenCTM();
-      const base = new DOMPoint(337, 259).matrixTransform(matrix);
-      const tip = new DOMPoint(347, 289).matrixTransform(matrix);
-      const home = document.querySelector('main a[href="/"]').getBoundingClientRect();
-      const direction = { x: tip.x - base.x, y: tip.y - base.y };
-      const target = { x: home.x + home.width / 2 - base.x, y: home.y + home.height / 2 - base.y };
-      return (direction.x * target.x + direction.y * target.y) / (Math.hypot(direction.x, direction.y) * Math.hypot(target.x, target.y));
-    });
-    assert.ok(pointingAlignment > .65, `the final hand points toward the homepage action at ${width}x${height}`);
-    const standardHeight = width > 800 ? 1000 : 844;
-    await page.screenshot({ path: fileURLToPath(new URL(height === standardHeight ? `desktop-${width}.png` : `viewport-${width}-${height}.png`, out)), fullPage: true });
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `no horizontal overflow at ${width}px`);
-    const dimensions = await page.evaluate(() => ({ height: innerHeight, documentHeight: document.documentElement.scrollHeight }));
-    assert.ok(dimensions.documentHeight <= height + 1, `the entire page fits ${width}x${height} without vertical scrolling (actual ${dimensions.documentHeight}px)`);
-    const home = page.locator('main a[href="/"]');
-    await home.focus();
-    assert.equal(await home.evaluate((link) => link.matches(':focus-visible')), true, 'home action has a keyboard focus state');
-    assert.ok((await home.boundingBox()).height >= 44, 'home action remains an accessible touch target');
-    for (const route of ['/blog/', '/writeups/']) {
-      assert.equal(await page.locator(`main a[href="${route}"]`).count(), 1, `${route} remains discoverable`);
-    }
-    await page.getByRole('button', { name: 'Pause robot animation' }).click();
-    await page.waitForFunction(() => document.querySelector('lost-route-robot').getAnimations({ subtree: true }).every((animation) => animation.playState === 'paused'));
-    await page.getByRole('button', { name: 'Resume robot animation' }).click();
-    assert.equal(await page.locator('lost-route-robot').evaluate((scene) => scene.getAnimations({ subtree: true }).some((animation) => animation.playState === 'running')), true, 'the illustration can pause and resume without an extra visible control');
-    assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ width, height, status: response.status(), loopingAnimations: animation.length, overflow: false, pauseResume: true, errors }));
-    await page.close();
+    await page.setViewportSize({ width, height });
+    const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
+    assert.deepEqual(size, [width, height], '404 must fit ' + width + 'x' + height);
+    assert.ok((await home.boundingBox()).height >= 44);
+    await page.screenshot({ path: fileURLToPath(new URL('viewport-' + width + '-' + height + '.png', out)) });
   }
 
-  const reduced = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  await reduced.goto(`${base}/this-route-does-not-exist`, { waitUntil: 'networkidle' });
-  assert.equal(await reduced.locator('lost-route-robot').evaluate((scene) => scene.getAnimations({ subtree: true }).length), 0, 'reduced motion has a still illustration');
-  assert.equal(await reduced.getByRole('button', { name: 'Pause robot animation' }).isVisible(), false, 'reduced motion hides the animation control');
-  await reduced.screenshot({ path: fileURLToPath(new URL('reduced-motion.png', out)), fullPage: true });
-  await reduced.locator('main a[href="/"]').click();
-  await reduced.waitForURL(`${base}/`);
-  console.log(JSON.stringify({ reducedMotion: 'still', homeNavigation: 'passed' }));
-  await reduced.close();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await home.focus();
+  assert.ok(await home.evaluate(link => link.matches(':focus-visible')));
+  for (const key of await keys.all()) {
+    await key.tap();
+    const art = await key.getAttribute('data-art');
+    assert.equal(await key.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.switches [aria-pressed=true]').count(), 1);
+    const image = await key.locator('span').evaluate(el => getComputedStyle(el).backgroundImage);
+    assert.ok(image.includes('/art/' + art + '.webp'), image);
+  }
 
-  const noScript = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-  await noScript.goto(`${base}/this-route-does-not-exist`, { waitUntil: 'networkidle' });
-  assert.equal(await noScript.locator('main h1').isVisible(), true);
-  assert.equal(await noScript.locator('main a[href="/"]').isVisible(), true);
-  assert.equal(await noScript.getByRole('button', { name: 'Pause robot animation' }).isVisible(), false, 'an unavailable animation control is never exposed');
-  assert.equal(await noScript.locator('lost-route-robot').evaluate((scene) => scene.getAnimations({ subtree: true }).length), 0, 'without JavaScript the robot stays still');
-  console.log(JSON.stringify({ javaScriptDisabled: 'content and recovery available' }));
-  await noScript.close();
+  await page.locator('#library').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#library').getAttribute('aria-expanded'), 'false');
+  assert.equal(page.url(), missing);
+  await page.keyboard.press('Escape');
+  await page.waitForURL(base + '/');
+  await page.locator('.site-header.portfolio').waitFor();
 
-  const offscreen = await browser.newPage({ viewport: { width: 390, height: 150 } });
-  await offscreen.goto(`${base}/this-route-does-not-exist`, { waitUntil: 'networkidle' });
-  await offscreen.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-  await offscreen.waitForFunction(() => document.querySelector('lost-route-robot').hasAttribute('data-paused'));
-  await offscreen.evaluate(() => scrollTo(0, 0));
-  await offscreen.waitForFunction(() => !document.querySelector('lost-route-robot').hasAttribute('data-paused'));
-  console.log(JSON.stringify({ offscreenPauseResume: 'passed' }));
-  await offscreen.close();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(missing);
+  await keys.first().tap();
+  await page.mouse.move(300, 300);
+  const tilt = await page.locator('.keypad').evaluate(el =>
+    ['--yaw', '--pitch'].map(property => parseFloat(el.style.getPropertyValue(property) || '0')));
+  assert.deepEqual(tilt, [0, 0], 'reduced motion keeps the keyboard still');
+  assert.equal(await page.locator('.keypad').evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+  await page.locator('.switches .read').tap();
+  await page.waitForURL(base + '/writeups/');
+  assert.deepEqual(errors, []);
+
+  const noScript = await browser.newPage({ javaScriptEnabled: false });
+  for (const path of ['/mockups/', '/mockups/404/escape/', '/mockups/404/archive/']) {
+    assert.equal((await noScript.goto(base + path)).status(), 404);
+    assert.ok(await noScript.locator('.home-key').isVisible());
+    assert.equal(await noScript.locator('.switches .read').getAttribute('href'), '/writeups/');
+    assert.equal(await noScript.locator('.switches button:disabled').count(), 3);
+  }
+  await noScript.locator('.switches .esc').click();
+  await noScript.waitForURL(base + '/');
+  console.log('Escape 404 passed at 11 viewport sizes, including keyboard, touch, reduced motion, no JavaScript and removed routes.');
 } finally {
   await browser.close();
 }

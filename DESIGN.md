@@ -226,7 +226,7 @@ Expressive Code owns code frames, automatic language titles, terminal dots, copy
 
 ### Lost-route illustration
 
-The 404 page uses the `lost-route-robot` browser custom element, a jointed inline SVG, and normal recovery links. Its loop searches, shrugs, then points toward home with a resting interval. A full-scene button pauses/resumes, and reduced-motion or no-JavaScript rendering keeps the final pose. The loop also pauses offscreen and when the document is hidden. See [404 surface details](.impeccable/surface-briefs/not-found.md).
+The 404 page uses a five-key pad. Its number keys switch between three writeup covers. The Esc and Writeups keys link to the homepage and the writeup index, even with JavaScript disabled. The physical Escape key returns home when the Writing menu is closed. Reduced motion disables pointer tilt and key animations.
 
 ### Installed React primitives
 

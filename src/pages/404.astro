@@ -1,78 +1,108 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import LostRouteRobot from '../components/LostRouteRobot.astro';
 ---
 
-<Layout title="Page not found" description="This page could not be found. Browse the published writing or machine writeups instead.">
-  <main id="main-content" class="not-found site-container" aria-labelledby="not-found-title">
-    <LostRouteRobot />
-    <div class="not-found-copy">
-      <h1 id="not-found-title"><span class="sr-only">404: </span>Looks like this page wandered off.</h1>
-      <p class="description">Let's get you back to something worth exploring.</p>
+<Layout title="Page not found" description="This page could not be found. Return home or browse machine writeups.">
+  <main id="main-content" class="not-found" aria-labelledby="not-found-title">
+    <div class="escape-copy">
+      <h1 id="not-found-title"><span class="sr-only">404. </span>Page not <br>found.</h1>
+      <a href="/" class="home-key" aria-keyshortcuts="Escape">Back home <kbd>Esc</kbd></a>
     </div>
-    <div class="recovery">
-      <div class="actions">
-        <a href="/" class="button-primary">Back to homepage <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-        <a href="/blog/" class="button-secondary">Browse writing</a>
+    <div class="device" role="group" aria-label="Keyboard shortcuts and artwork">
+      <div class="keypad">
+        <svg class="cable" viewBox="0 0 500 200" aria-hidden="true">
+          <defs>
+            <path id="cord" d="M50 200V155C50 52 224 181 251 81C265 28 201 15 195 65C185 150 390 162 538 100L1600-85"/>
+            <linearGradient id="braid" x2="0" y2="1">
+              <stop stop-color="#c1c1ed"/><stop offset=".5" stop-color="#847ab9"/><stop offset="1" stop-color="#423972"/>
+            </linearGradient>
+          </defs>
+          <g fill="none">
+            <use href="#cord" stroke="#373058" stroke-width="21"/>
+            <use href="#cord" stroke="url(#braid)" stroke-width="18" transform="translate(0 -2)"/>
+            <use href="#cord" stroke="#ffffff35" stroke-width="14" stroke-dasharray="1 3" transform="translate(0 -3)"/>
+          </g>
+          <rect x="34" y="158" width="32" height="45" rx="6" fill="#4e4674"/>
+          <path d="M36 164h28m-28 7h28m-28 7h28" stroke="#1a1530" stroke-width="3"/>
+        </svg>
+        <div class="chassis" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="switches">
+          <button type="button" disabled aria-label="Use Unclaimed artwork" aria-pressed="false" data-art="unclaimed"><span>4</span></button>
+          <button type="button" disabled aria-label="Use TakeOff artwork" aria-pressed="true" data-art="takeoff"><span>0</span></button>
+          <button type="button" disabled aria-label="Use DutyBound artwork" aria-pressed="false" data-art="dutybound"><span>4</span></button>
+          <a class="esc" href="/" aria-label="Escape to homepage"><span>Esc</span></a>
+          <a class="read" href="/writeups/">
+            <span>Writeups
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 5v10H4m6-6-6 6 6 6"/>
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
-      <a href="/writeups/" class="writeups-link">Explore machine writeups <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M5 5h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
     </div>
   </main>
 </Layout>
 
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const main = document.querySelector<HTMLElement>('.not-found');
+    if (!main) return;
+    const pad = main.querySelector<HTMLElement>('.keypad')!;
+    const keys = main.querySelectorAll<HTMLButtonElement>('[data-art]');
+    const home = main.querySelector<HTMLAnchorElement>('.home-key')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function tilt(x: number, y: number) {
+      pad.style.setProperty('--yaw', x * 7 + 'deg');
+      pad.style.setProperty('--pitch', -y * 6 + 'deg');
+    }
+    main.addEventListener('pointermove', event => {
+      if (reduced.matches || event.pointerType !== 'mouse') return;
+      const bounds = main.getBoundingClientRect();
+      tilt((event.clientX - bounds.left) / bounds.width * 2 - 1,
+           (event.clientY - bounds.top) / bounds.height * 2 - 1);
+    });
+    main.addEventListener('pointerleave', () => tilt(0, 0));
+
+    keys.forEach(key => {
+      key.disabled = false;
+      key.addEventListener('click', () => {
+        keys.forEach(item => item.setAttribute('aria-pressed', String(item === key)));
+        if (!reduced.matches) {
+          key.animate([{translate:'0 0'}, {translate:'0 1.4cqw'}, {translate:'0 0'}], 220);
+        }
+      });
+    });
+
+    // Check the menu before its own Escape handler closes it.
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.repeat || event.defaultPrevented || event.isComposing) return;
+      if (document.querySelector('#library[aria-expanded=true], dialog[open]')) return;
+      home.click();
+    }
+    document.addEventListener('keydown', onEscape, true);
+    document.addEventListener('astro:before-swap', () => {
+      document.removeEventListener('keydown', onEscape, true);
+    }, { once: true });
+  });
+</script>
+
 <style>
   :global(body:has(.not-found)) { min-height: 100svh; display: flex; flex-direction: column; }
   :global(body:has(.not-found) .site-header), .not-found + :global(.site-footer) { flex-shrink: 0; }
-  .not-found { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-block: clamp(24px, 4vh, 48px); text-align: center; }
-  .not-found-copy { margin-top: 28px; }
-  h1 { margin: 0; max-width: 27ch; font-size: clamp(1.8rem, 3.8vw, 3.2rem); font-family: var(--display); font-weight: 520; line-height: 1.16; letter-spacing: -.04em; text-wrap: balance; }
-  .description { margin: 18px 0 0; color: var(--color-muted); font-size: clamp(.95rem, 1.5vw, 1.12rem); line-height: 1.7; text-wrap: balance; }
-  .recovery { margin-top: 30px; }
-  .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .actions a { min-height: 48px; }
-  .actions svg, .writeups-link svg { flex: none; }
-  .writeups-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-top: 14px; color: var(--color-muted); font-size: .8rem; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease; }
-  .writeups-link:hover { color: var(--focus); text-decoration-color: currentColor; }
   .not-found + :global(.site-footer) { margin-top: 0; }
-
   @media (max-height: 850px) and (min-width: 601px) {
-    .not-found :global(.robot-scene) { max-width: clamp(400px, calc(100svh - 240px), 560px); }
     .not-found + :global(.site-footer) :global(.footer-inner) { padding-block: 24px; }
   }
-  @media (max-width: 600px) {
-    .not-found { padding-block: 24px; }
-    .not-found-copy { margin-top: 24px; }
-    h1 { max-width: 19ch; font-size: clamp(1.8rem, 7.5vw, 2.5rem); line-height: 1.2; }
-    .description { max-width: 32ch; margin: 16px auto 0; }
-    .recovery { width: 100%; margin-top: 26px; }
-    .actions { gap: 10px; }
-    .actions a { padding-inline: 16px; font-size: .8rem; }
-    .writeups-link { margin-top: 12px; font-size: .75rem; }
-  }
-  @media (max-width: 359px) { .actions { flex-direction: column; align-items: stretch; } .recovery { max-width: 260px; } }
   @media (max-height: 760px) and (max-width: 600px) {
-    .not-found { padding-block: 16px; }
-    .not-found :global(.robot-scene) { max-width: 230px; }
-    .not-found-copy { margin-top: 14px; }
-    h1 { font-size: 1.6rem; }
-    .description { margin-top: 10px; font-size: .875rem; line-height: 1.5; }
-    .recovery { margin-top: 18px; }
-    .actions a { min-height: 44px; }
-    .writeups-link { min-height: 32px; margin-top: 6px; }
     .not-found + :global(.site-footer) :global(.footer-inner) { flex-direction: row; align-items: center; gap: 12px; padding-block: 16px; }
     .not-found + :global(.site-footer) :global(.footer-inner > div > span) { display: none; }
     .not-found + :global(.site-footer) :global(nav) { gap: 14px; }
   }
   @media (max-height: 700px) and (min-width: 601px) {
-    .not-found { display: grid; grid-template-columns: .95fr 1.05fr; align-content: center; column-gap: 30px; padding-block: 10px; }
-    .not-found :global(.robot-scene) { grid-row: 1 / 3; width: 100%; max-width: 380px; }
-    .not-found-copy { grid-column: 2; margin-top: 0; }
-    h1 { font-size: clamp(1.5rem, 3.3vw, 2.3rem); }
-    .description { margin-top: 12px; font-size: .9rem; line-height: 1.5; }
-    .recovery { grid-column: 2; margin-top: 20px; }
-    .actions { gap: 8px; }
-    .actions a { min-height: 44px; padding-inline: 14px; font-size: .76rem; }
-    .writeups-link { min-height: 32px; margin-top: 6px; font-size: .72rem; }
     .not-found + :global(.site-footer) :global(.footer-inner) { padding-block: 16px; }
   }
   @media (max-height: 760px) {
@@ -81,17 +111,118 @@ import LostRouteRobot from '../components/LostRouteRobot.astro';
     .not-found + :global(.site-footer) :global(strong) { font-size: .95rem; }
     .not-found + :global(.site-footer) :global(nav) { gap: 12px; font-size: .86rem; }
   }
-  @media (max-width: 359px) and (max-height: 610px) {
-    .not-found { padding-block: 5px; }
-    .recovery { margin-top: 10px; }
-    .not-found-copy { margin-top: 6px; }
-  }
   @media (min-width: 601px) and (max-height: 440px) {
-    .not-found { padding-block: 0; }
-    .not-found-copy, .recovery { grid-column: 2; }
-    .description { margin-top: 6px; line-height: 1.35; }
-    .recovery { margin-top: 8px; }
     .not-found + :global(.site-footer) :global(.footer-inner > div > span) { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .writeups-link { transition: none; } }
+
+  .not-found {
+    display: flex; flex: 1; align-items: center; width: 100%; overflow: clip; justify-content: space-between;
+    padding: 0 max(6.5%, (100% - 1320px)/2);
+  }
+  .escape-copy { position: relative; z-index: 1; flex: none; }
+  .escape-copy h1 {
+    margin: 0; font: 510 min(8.65vw, 17svh, 8.5rem)/.98 var(--display);
+    letter-spacing: -.06em;
+    word-spacing: .05em;
+  }
+  .home-key {
+    margin-top: clamp(24px, 5svh, 56px); display: inline-flex; gap: 18px;
+    align-items: center; padding: 9px 10px 9px 22px; border-radius: 99px;
+    color: #131128; background: var(--text); font-size: 1rem; font-weight: 650;
+  }
+  .home-key kbd {
+    background: #ebeaf5; padding: 4px 9px; border-radius: 9px;
+    border: 1px solid #cbc8d9; box-shadow: 0 2px #c3bfd3;
+    font: 550 .86rem/1.3 var(--body);
+  }
+  .home-key:hover kbd { box-shadow: none; translate: 0 2px; }
+  .device {
+    width: min(55%, 80svh); aspect-ratio: 1.19;
+    position: relative; container-type: inline-size; perspective: 1600px;
+  }
+  .keypad {
+    position: absolute; width: 82%; height: 71%; left: 9%; top: 19%;
+    transform: rotateX(calc(24deg + var(--pitch, 0deg))) rotateY(var(--yaw, 0deg)) rotateZ(10deg);
+    transition: transform .65s cubic-bezier(.19,.75,.27,1);
+  }
+  .cable { position: absolute; width: 112%; left: 39%; bottom: 95%; overflow: visible; }
+  .chassis {
+    position: absolute; inset: 0; border-radius: 6cqw;
+    background: linear-gradient(118deg,#c0b8ef,#6d659d 39%,#534b7c 76%,#978bcb);
+    box-shadow: inset 0 .4cqw .45cqw #fff9, inset 0 -.4cqw .3cqw #554d8a,
+      0 .8cqw #49406c, 0 1.2cqw #24213e, 0 2.5cqw #4e4572, 0 3.7cqw #383056,
+      0 4.2cqw #221e3e, 1cqw 8cqw 6cqw #010117b0;
+  }
+  .chassis i {
+    position: absolute; width: 1.85cqw; height: 1.85cqw; border-radius: 50%;
+    background: linear-gradient(45deg, #453f66, #aaa4c6 41%, #211f3d 42% 57%, #bcbad4 58%, #403763);
+    box-shadow: 0 -.12cqw .2cqw #19172d, 0 .13cqw .18cqw #ffffffa3;
+  }
+  .chassis i:nth-child(-n+2) { top: 2.4cqw; }
+  .chassis i:nth-child(n+3) { bottom: 2.4cqw; }
+  .chassis i:nth-child(odd) { left: 2.4cqw; }
+  .chassis i:nth-child(even) { right: 2.4cqw; transform: rotate(60deg); }
+  .switches {
+    --art: url('/art/takeoff.webp');
+    position: absolute; inset: 8% 6%; padding: 1cqw;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr;
+    gap: 1.35cqw .85cqw; border-radius: 3.7cqw;
+    background: #14102b; box-shadow: 0 .3cqw .25cqw #dedaff91, 0 -.3cqw .3cqw #302b50;
+  }
+  .switches:has([data-art="unclaimed"][aria-pressed=true]) { --art: url('/art/unclaimed.webp'); }
+  .switches:has([data-art="dutybound"][aria-pressed=true]) { --art: url('/art/dutybound.webp'); }
+  .switches > :is(a,button) {
+    --plastic: #56527f;
+    display: block; position: relative; min-height: 0; min-width: 0;
+    border-radius: 3cqw;
+    background: linear-gradient(100deg,#ffffff4a,transparent 12%,#14112b5c 91%,#fff2),var(--plastic);
+    box-shadow: 0 .8cqw .6cqw #06051bd9,inset 0 -.35cqw .6cqw #08052380;
+    transition: translate .12s;
+  }
+  .switches > :is(a,button) > span {
+    position: absolute; inset: -1.6cqw 1cqw 3.6cqw;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(#04062336,#0907277a), var(--art) var(--crop, center) / 330% 100%;
+    color: white; text-shadow: 0 .4cqw 1.4cqw #050521a3;
+    border-radius: 2.6cqw;
+    box-shadow: inset 0 .35cqw .4cqw #ffffff80,inset 0 0 .5cqw #ffffff47,0 .25cqw .5cqw #09092880;
+    font: 580 13.2cqw/1 var(--display); letter-spacing: -.04em;
+  }
+  .switches [data-art]:first-child { --crop: left; }
+  .switches [data-art]:nth-child(3) { --crop: right; }
+  .switches [data-art][aria-pressed=true]::after {
+    content: ""; width: 3cqw; height: .5cqw; position: absolute;
+    left: 50%; bottom: 1.5cqw; translate: -50%; background: #adf6ff; border-radius: 1cqw;
+    box-shadow: 0 0 1cqw #6cdfff;
+  }
+  .switches > .esc { --plastic: #b44936; }
+  .switches > .read { grid-column: span 2; --plastic: #9e9ab2; }
+  .switches > .esc > span, .switches > .read > span {
+    color: #251e36; text-shadow: 0 .15cqw #fff5; font-size: 5.6cqw;
+    background: linear-gradient(155deg, #ffac85, #fb7855 72%, #ff956b);
+  }
+  .switches > .read > span {
+    background: linear-gradient(150deg,#fffdf8,#dfdceb 80%,#f2edff);
+    justify-content: space-between; padding-inline: 4cqw; font-size: 5cqw;
+  }
+  .switches .read svg { width: 6cqw; }
+  .switches > :is(a,button):hover { translate: 0 .65cqw; }
+  .switches > :is(a,button):active, .not-found:has(.home-key:hover) .esc { translate: 0 1.65cqw; }
+  .switches > :focus-visible { outline: 3px solid white; outline-offset: .45cqw; }
+
+  @media (max-width: 700px) and (orientation: portrait) {
+    .not-found { flex-direction: column-reverse; justify-content: center; gap: 4svh; text-align: center; padding-block: 18px; }
+    .device { width: min(100%, 47svh); }
+    .escape-copy h1 { font-size: 11.5vw; }
+    .escape-copy br { display: none; }
+    .home-key { margin-top: 20px; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .device { width: min(48%, 60svh); }
+    .escape-copy h1 { font-size: 12svh; }
+    .home-key { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .not-found * { transition: none !important; }
+  }
 </style>
