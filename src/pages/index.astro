@@ -94,7 +94,8 @@ const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: '
   article:first-child:not(:only-child) { padding-bottom: clamp(32px, 3.5vw, 60px); border-bottom: 1px solid var(--rule); }
   .feature { display: grid; align-items: center; grid-template-columns: 37% 1fr; gap: 6%; }
   .cover { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 1.25; }
-  .cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .85s cubic-bezier(.2, .75, .2, 1); }
+  .feature:is(:hover, :focus-visible) img { transform: scale(1.085); }
   .pub, .continue { display: flex; align-items: center; gap: 12px; font-size: clamp(14px, 1vw, 18px); line-height: 1.4; font-weight: 500; }
   .pub span { color: #ffd3ec; }
   article:nth-child(2) .pub span { color: #dcbeff; }
